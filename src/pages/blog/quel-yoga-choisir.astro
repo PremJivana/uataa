@@ -1,0 +1,401 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { site, lien } from '../../data/site';
+import cours from '../../assets/cours.jpg';
+
+// Date de publication de l'article (à mettre à jour le jour de la mise en ligne).
+const publie = '2026-11-26';
+const publieTexte = '26 novembre 2026';
+
+const titre = 'Quel yoga est fait pour vous ?';
+
+const match = [
+  {
+    nom: 'Kundalini',
+    ambiance: 'Postures, souffle, mantras et méditation',
+    bouge: 'Selon les séances',
+    souffle: 'Au cœur de chaque séance',
+    ideal: "Retrouver de l'énergie, apaiser stress et émotions",
+  },
+  {
+    nom: 'Hatha',
+    ambiance: 'Posée, on prend son temps',
+    bouge: 'Un peu',
+    souffle: 'Présents, avec une relaxation finale',
+    ideal: 'Débuter en douceur',
+  },
+  {
+    nom: 'Vinyasa',
+    ambiance: 'Fluide, comme une danse',
+    bouge: 'Beaucoup',
+    souffle: 'Le souffle guide le mouvement',
+    ideal: 'Se défouler, se tonifier',
+  },
+  {
+    nom: 'Ashtanga',
+    ambiance: 'Sportive et cadrée',
+    bouge: 'Beaucoup',
+    souffle: 'Souffle régulier, peu de méditation',
+    ideal: 'Se dépasser, voir ses progrès',
+  },
+  {
+    nom: 'Yin',
+    ambiance: 'Très calme, on se laisse aller',
+    bouge: 'Très peu',
+    souffle: 'Grande place au calme intérieur',
+    ideal: 'Ralentir, lâcher prise',
+  },
+];
+
+const faq = [
+  {
+    q: 'Faut-il être souple pour faire du yoga ?',
+    r: "Pas du tout ! La souplesse vient avec la pratique, ce n'est pas un point de départ. Chaque posture peut être adaptée, et un bon professeur vous proposera toujours une version plus douce.",
+  },
+  {
+    q: 'Quel yoga choisir pour débuter ?',
+    r: "Le Kundalini est très accessible : chacun va à son rythme, sans chercher la posture parfaite. Le Hatha et le Yin le sont aussi. Le Vinyasa et surtout l'Ashtanga demandent un peu plus de condition physique, mais restent possibles en commençant doucement.",
+  },
+  {
+    q: 'Le yoga, est-ce que ça aide contre le stress ?',
+    r: "Oui, c'est même l'une des premières raisons pour lesquelles on s'y met. Les yogas qui laissent une grande place au souffle et à la méditation, comme le Kundalini et le Yin, sont particulièrement appréciés pour retrouver du calme.",
+  },
+  {
+    q: 'Combien de fois par semaine pratiquer ?',
+    r: 'Une séance par semaine suffit déjà pour sentir une différence. Le plus important, c\'est la régularité : mieux vaut un cours chaque semaine que trois d\'affilée puis plus rien.',
+  },
+  {
+    q: 'Que faut-il apporter à un cours ?',
+    r: 'Une tenue confortable dans laquelle vous bougez librement, et une bouteille d\'eau. On pratique pieds nus, et mieux vaut ne pas manger copieusement dans les deux heures qui précèdent.',
+  },
+];
+
+const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const donneesPage = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: 'Kundalini, Hatha, Vinyasa… quel yoga choisir ?',
+      description:
+        'Comparatif des styles de yoga (Kundalini, Hatha, Vinyasa, Ashtanga, Yin) pour trouver celui qui vous correspond, à Tahiti ou ailleurs.',
+      datePublished: publie,
+      inLanguage: 'fr',
+      author: { '@type': 'Person', name: site.enseignante },
+      publisher: { '@type': 'Organization', name: `${site.nom} - ${site.baseline}` },
+      mainEntityOfPage: url,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.r },
+      })),
+    },
+  ],
+};
+---
+
+<Base
+  titre="Kundalini, Hatha, Vinyasa… quel yoga choisir ? | Yoga à Tahiti"
+  description="Kundalini, Hatha, Vinyasa, Ashtanga ou Yin : comparez les styles de yoga et trouvez celui qui vous correspond. Par Aurélie, enseignante de Kundalini Yoga à Papeete, Tahiti."
+  type="article"
+  donneesPage={donneesPage}
+>
+  <article>
+    <div class="entete band">
+      <div class="in">
+        <p class="sur"><a href={lien('blog/')} class="retour">Pour aller plus loin</a></p>
+        <h1>{titre}</h1>
+        <p class="signature">
+          Par {site.enseignante}, enseignante de Kundalini Yoga à Papeete · <time datetime={publie}>{publieTexte}</time>
+        </p>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="in article">
+        <div class="photo article-photo">
+          <Image
+            src={cours}
+            alt="Aurélie guide un cours de Kundalini Yoga au centre AMA, à Papeete"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 760px) 720px, 100vw"
+            loading="eager"
+          />
+        </div>
+
+        <p class="chapo">
+          Vous avez envie de vous mettre au yoga, mais devant la liste des styles, vous ne savez pas lequel choisir&nbsp;?
+          C'est normal&nbsp;: derrière le même mot se cachent des pratiques très différentes. Certaines font transpirer,
+          d'autres invitent à ralentir, d'autres encore vous apprennent à respirer et à méditer.
+        </p>
+        <p>
+          Bonne nouvelle&nbsp;: il n'y a pas de «&nbsp;bon&nbsp;» yoga, seulement celui qui vous fait du bien. Que vous
+          cherchiez un cours de yoga à Tahiti, à Papeete ou ailleurs en Polynésie française, voici de quoi vous repérer.
+        </p>
+
+        <h2>Le match en un coup d'œil</h2>
+        <div class="match">
+          {
+            match.map((m) => (
+              <div class="fiche">
+                <h3>{m.nom}</h3>
+                <dl>
+                  <dt>L'ambiance</dt>
+                  <dd>{m.ambiance}</dd>
+                  <dt>Ça bouge&nbsp;?</dt>
+                  <dd>{m.bouge}</dd>
+                  <dt>Souffle et méditation</dt>
+                  <dd>{m.souffle}</dd>
+                  <dt>Idéal pour</dt>
+                  <dd>{m.ideal}</dd>
+                </dl>
+              </div>
+            ))
+          }
+        </div>
+
+        <p>
+          Je vous l'avoue d'emblée&nbsp;: j'enseigne le Kundalini Yoga, alors je commence par lui. Mais chaque yoga a ses
+          trésors, et je vous les présente tous avec le même plaisir.
+        </p>
+
+        <h2>Le Kundalini Yoga&nbsp;: pour le corps, le souffle et l'esprit</h2>
+        <p>
+          Le Kundalini ne ressemble à aucun autre. Une séance mélange des mouvements souvent répétés, des respirations
+          particulières, des positions des mains (les mudras), des chants (les mantras) et un temps de méditation. Chaque
+          séance suit un kriya, un enchaînement pensé pour une intention précise&nbsp;: retrouver de l'énergie, apaiser le
+          stress, travailler un chakra…
+        </p>
+        <p>
+          On pratique souvent les yeux fermés, chacun à son rythme. Pas besoin d'être souple ni d'avoir déjà médité&nbsp;:
+          ici, on ne se compare pas, on ressent. Chaque séance devient un vrai rendez-vous avec soi-même.
+        </p>
+        <p class="pour-vous">C'est pour vous si…</p>
+        <ul>
+          <li>
+            <b>vous manquez d'énergie</b>&nbsp;: les respirations dynamiques et les mouvements réveillent le corps. On
+            ressort souvent de la séance plus vivant qu'en arrivant&nbsp;;
+          </li>
+          <li>
+            <b>vous voulez mieux vivre vos émotions</b>&nbsp;: le souffle et la méditation aident à prendre du recul, à
+            accueillir ce qui monte sans se laisser emporter&nbsp;;
+          </li>
+          <li>
+            <b>votre mental tourne en boucle</b>&nbsp;: la répétition des mouvements et des mantras offre un vrai moment
+            de repos à l'esprit&nbsp;;
+          </li>
+          <li>
+            <b>vous êtes souvent stressé</b>&nbsp;: la pratique régulière aide à retrouver du calme et un sommeil plus
+            apaisé.
+          </li>
+        </ul>
+
+        <h2>Le Hatha Yoga&nbsp;: pour poser les bases</h2>
+        <p>
+          Imaginez une séance où l'on vous laisse le temps. Vous prenez une posture, vous respirez, vous sentez ce qui se
+          passe dans votre corps, puis vous passez à la suivante. La séance se termine par une relaxation allongée. C'est
+          souvent par là que l'on commence, et c'est une très bonne porte d'entrée.
+        </p>
+        <p class="pour-vous">C'est pour vous si…</p>
+        <ul>
+          <li><b>vous débutez</b>&nbsp;: on apprend les postures pas à pas, sans se presser&nbsp;;</li>
+          <li><b>vous reprenez une activité en douceur</b>&nbsp;: le rythme posé respecte votre corps&nbsp;;</li>
+          <li>
+            <b>vous voulez gagner en souplesse et en équilibre</b>&nbsp;: les postures tenues travaillent en
+            profondeur&nbsp;;
+          </li>
+          <li><b>vous avez besoin de vous recentrer</b>&nbsp;: la relaxation finale apaise le corps et l'esprit.</li>
+        </ul>
+
+        <h2>Le Vinyasa Yoga&nbsp;: pour celles et ceux qui aiment bouger</h2>
+        <p>
+          Ici, les postures s'enchaînent sans pause, au rythme de votre respiration&nbsp;: on inspire, on monte&nbsp;; on
+          expire, on descend. Chaque cours est différent. Vous sortez de la séance un peu essoufflé, mais l'esprit léger.
+        </p>
+        <p class="pour-vous">C'est pour vous si…</p>
+        <ul>
+          <li><b>vous avez besoin de vous défouler</b>&nbsp;: le mouvement continu libère les tensions&nbsp;;</li>
+          <li>
+            <b>vous voulez gagner en tonus et en souplesse</b>&nbsp;: chaque enchaînement sollicite tout le corps&nbsp;;
+          </li>
+          <li>
+            <b>rester immobile vous est difficile</b>&nbsp;: ici, c'est le mouvement qui vous amène au calme&nbsp;;
+          </li>
+          <li><b>vous aimez la variété</b>&nbsp;: chaque cours est différent.</li>
+        </ul>
+
+        <h2>L'Ashtanga Yoga&nbsp;: pour les amoureux de la régularité</h2>
+        <p>
+          L'Ashtanga suit toujours la même série de postures, dans le même ordre, sur un rythme soutenu. Ça peut sembler
+          répétitif, mais c'est justement sa force&nbsp;: séance après séance, vous voyez vos progrès. C'est exigeant, et
+          très gratifiant.
+        </p>
+        <p class="pour-vous">C'est pour vous si…</p>
+        <ul>
+          <li>
+            <b>vous aimez les repères</b>&nbsp;: la même série, séance après séance, rassure et structure&nbsp;;
+          </li>
+          <li><b>vous voulez voir vos progrès</b>&nbsp;: la répétition rend chaque avancée visible&nbsp;;</li>
+          <li>
+            <b>vous cherchez à vous renforcer</b>&nbsp;: force, endurance et souplesse se développent ensemble&nbsp;;
+          </li>
+          <li><b>vous aimez les défis</b>&nbsp;: c'est exigeant, mais très gratifiant.</li>
+        </ul>
+
+        <h2>Le Yin Yoga&nbsp;: pour apprendre à ralentir</h2>
+        <p>
+          Au sol, avec des coussins, vous restez plusieurs minutes dans chaque posture, sans forcer. Le corps se détend
+          petit à petit, la respiration s'apaise. Le Yin, c'est un peu l'art de ne rien faire… et c'est plus profond
+          qu'il n'y paraît.
+        </p>
+        <p class="pour-vous">C'est pour vous si…</p>
+        <ul>
+          <li>
+            <b>vous êtes stressé ou fatigué</b>&nbsp;: les postures longues et douces invitent au relâchement&nbsp;;
+          </li>
+          <li>
+            <b>vos articulations sont raides</b>&nbsp;: le temps long assouplit en profondeur, sans forcer&nbsp;;
+          </li>
+          <li><b>vous faites déjà du sport</b>&nbsp;: c'est un excellent complément pour récupérer&nbsp;;</li>
+          <li>
+            <b>vous avez besoin d'un moment rien que pour vous</b>&nbsp;: le Yin apprend à ralentir et à lâcher prise.
+          </li>
+        </ul>
+
+        <h2>En résumé</h2>
+        <ul class="resume">
+          <li>
+            <b>Vous cherchez le souffle, la méditation et l'énergie&nbsp;?</b> Le Kundalini pourrait bien vous surprendre.
+          </li>
+          <li><b>Vous débutez&nbsp;?</b> Le Hatha est une belle porte d'entrée.</li>
+          <li><b>Vous aimez bouger&nbsp;?</b> Essayez le Vinyasa.</li>
+          <li><b>Vous aimez les défis&nbsp;?</b> L'Ashtanga vous attend.</li>
+          <li><b>Vous avez besoin de ralentir&nbsp;?</b> Le Yin est fait pour vous.</li>
+        </ul>
+        <p>
+          Et rien ne vous empêche d'en essayer plusieurs&nbsp;: le meilleur yoga, c'est celui que vous avez envie de
+          retrouver la semaine suivante.
+        </p>
+
+        <h2>Vos questions</h2>
+        <div class="faq">
+          {
+            faq.map((f) => (
+              <div>
+                <h3>{f.q.replace(' ?', ' ?')}</h3>
+                <p>{f.r}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <h2>Et le Kundalini Yoga à Tahiti&nbsp;?</h2>
+        <p>
+          À Tahiti, vous pouvez pratiquer le <a class="lien" href={lien('kundalini-yoga/')}>Kundalini Yoga</a> chaque
+          lundi soir au centre AMA, à Papeete, dans le cadre de l'association Diwali Yoga. Horaires et tarifs&nbsp;:{' '}
+          <a class="lien" href={lien('planning-tarifs/')}>planning et tarifs</a>.
+        </p>
+
+        <p class="precaution">
+          En cas de souci de santé, demandez l'avis de votre médecin et prévenez votre enseignant avant de commencer.
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article {
+    max-width: 720px;
+    display: grid;
+    gap: 16px;
+    padding-block: 12px 72px;
+  }
+  .article > p,
+  .article li {
+    color: var(--texte-doux);
+  }
+  .article b {
+    color: var(--marine);
+  }
+  .article h2 {
+    margin-top: 28px;
+  }
+  .article ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 8px;
+  }
+  .article-photo {
+    border-radius: 18px;
+    aspect-ratio: 16/10;
+  }
+  .article-photo :global(img) {
+    object-position: 50% 60%;
+  }
+  .chapo {
+    font-size: 1.12rem;
+  }
+  .signature {
+    color: var(--texte-doux);
+    font-size: 0.9rem;
+  }
+  .retour {
+    text-decoration: none;
+  }
+  .pour-vous {
+    font-weight: 700;
+    color: var(--marine) !important;
+    margin-top: 4px;
+  }
+  .match {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .fiche {
+    background: var(--papier);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .fiche:first-child {
+    border-left: 3px solid var(--soleil);
+  }
+  .fiche dl {
+    margin: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .fiche dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bleu);
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .fiche dd {
+    margin: 0;
+    color: var(--texte-doux);
+    font-size: 0.95rem;
+  }
+  .resume {
+    list-style: none;
+    padding-left: 0 !important;
+  }
+  .precaution {
+    margin-top: 20px;
+    font-size: 0.88rem;
+    font-style: italic;
+    border-top: 1px solid var(--trait);
+    padding-top: 16px;
+  }
+</style>

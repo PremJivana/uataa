@@ -7,8 +7,12 @@ import { site, menu, lien } from '../data/site';
 interface Props {
   titre: string;
   description: string;
+  /** 'article' pour un article du blog (partage Facebook). */
+  type?: 'website' | 'article';
+  /** Données structurées propres à la page, ajoutées à celles du site. */
+  donneesPage?: Record<string, unknown>;
 }
-const { titre, description } = Astro.props;
+const { titre, description, type = 'website', donneesPage } = Astro.props;
 
 const actuel = Astro.url.pathname.replace(/\/$/, '');
 const estActif = (href: string) => actuel === lien(href).replace(/\/$/, '');
@@ -50,7 +54,7 @@ const donnees = {
     <meta name="description" content={description} />
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
     {canonique && <link rel="canonical" href={canonique} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={`${site.nom} - ${site.baseline}`} />
     <meta property="og:title" content={titre} />
@@ -73,6 +77,7 @@ const donnees = {
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;700&display=swap"
     />
     <script type="application/ld+json" set:html={JSON.stringify(donnees)} />
+    {donneesPage && <script type="application/ld+json" set:html={JSON.stringify(donneesPage)} />}
   </head>
   <body>
     <a class="saut" href="#contenu">Aller au contenu</a>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { lien } from '../data/site';
 ---
 
 <Base
@@ -13,5 +14,21 @@ import Base from '../layouts/Base.astro';
       <p class="lead">Des repères pour comprendre la pratique et la prolonger chez soi.</p>
     </div>
   </div>
-  <div class="vide band"><div class="in"></div></div>
+  <section class="band">
+    <div class="in articles">
+      <a class="carte-article" href={lien('blog/quel-yoga-choisir/')}>
+        <p class="sur">Comparatif</p>
+        <h2>Quel yoga est fait pour vous&nbsp;?</h2>
+        <p>Kundalini, Hatha, Vinyasa, Ashtanga ou Yin&nbsp;: les différences, et pour qui est chacun.</p>
+        <span class="lien">Lire l'article</span>
+      </a>
+    </div>
+  </section>
+
+<style>
+  .articles{padding-block:16px 96px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .carte-article{background:var(--papier);border-radius:18px;padding:24px;display:grid;gap:10px;text-decoration:none;align-content:start}
+  .carte-article p:not(.sur){color:var(--texte-doux)}
+  .carte-article:hover h2{color:var(--bleu)}
+</style>
 </Base>
