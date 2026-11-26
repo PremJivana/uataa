@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { lien } from '../data/site';
+import { articles, categories } from '../data/blog';
 ---
 
 <Base
@@ -16,12 +17,16 @@ import { lien } from '../data/site';
   </div>
   <section class="band">
     <div class="in articles">
-      <a class="carte-article" href={lien('blog/quel-yoga-choisir/')}>
-        <p class="sur">Comparatif</p>
-        <h2>Quel yoga est fait pour vous&nbsp;?</h2>
-        <p>Kundalini, Hatha, Vinyasa, Ashtanga ou Yin&nbsp;: les différences, et pour qui est chacun.</p>
-        <span class="lien">Lire l'article</span>
-      </a>
+      {
+        articles.map((a) => (
+          <a class="carte-article" href={lien(`blog/${a.slug}/`)}>
+            <p class="sur">{categories[a.categorie]}</p>
+            <h2>{a.titre.replace(' ?', '\u00a0?')}</h2>
+            <p>{a.resume}</p>
+            <span class="lien">Lire l'article</span>
+          </a>
+        ))
+      }
     </div>
   </section>
 

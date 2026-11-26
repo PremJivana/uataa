@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { site, lien } from '../../data/site';
+import { categories } from '../../data/blog';
 import cours from '../../assets/cours.jpg';
 
 // Date de publication de l'article (à mettre à jour le jour de la mise en ligne).
@@ -107,7 +108,7 @@ const donneesPage = {
   <article>
     <div class="entete band">
       <div class="in">
-        <p class="sur"><a href={lien('blog/')} class="retour">Pour aller plus loin</a></p>
+        <p class="sur"><a href={lien('blog/')} class="retour">Pour aller plus loin</a> · {categories.decouvrir}</p>
         <h1>{titre}</h1>
         <p class="signature">
           Par {site.enseignante}, enseignante de Kundalini Yoga à Papeete · <time datetime={publie}>{publieTexte}</time>
