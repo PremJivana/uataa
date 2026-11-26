@@ -172,7 +172,8 @@ const donneesPage = {
           On pratique souvent les yeux fermés, chacun à son rythme. Pas besoin d'être souple ni d'avoir déjà médité&nbsp;:
           ici, on ne se compare pas, on ressent. Chaque séance devient un vrai rendez-vous avec soi-même.
         </p>
-        <p class="pour-vous">C'est pour vous si…</p>
+        <div class="encadre">
+          <p class="pour-vous">C'est pour vous si…</p>
         <ul>
           <li>
             <b>vous manquez d'énergie</b>&nbsp;: les respirations dynamiques et les mouvements réveillent le corps. On
@@ -191,6 +192,7 @@ const donneesPage = {
             apaisé.
           </li>
         </ul>
+        </div>
 
         <h2>Le Hatha Yoga&nbsp;: pour poser les bases</h2>
         <p>
@@ -198,7 +200,8 @@ const donneesPage = {
           passe dans votre corps, puis vous passez à la suivante. La séance se termine par une relaxation allongée. C'est
           souvent par là que l'on commence, et c'est une très bonne porte d'entrée.
         </p>
-        <p class="pour-vous">C'est pour vous si…</p>
+        <div class="encadre">
+          <p class="pour-vous">C'est pour vous si…</p>
         <ul>
           <li><b>vous débutez</b>&nbsp;: on apprend les postures pas à pas, sans se presser&nbsp;;</li>
           <li><b>vous reprenez une activité en douceur</b>&nbsp;: le rythme posé respecte votre corps&nbsp;;</li>
@@ -208,13 +211,15 @@ const donneesPage = {
           </li>
           <li><b>vous avez besoin de vous recentrer</b>&nbsp;: la relaxation finale apaise le corps et l'esprit.</li>
         </ul>
+        </div>
 
         <h2>Le Vinyasa Yoga&nbsp;: pour celles et ceux qui aiment bouger</h2>
         <p>
           Ici, les postures s'enchaînent sans pause, au rythme de votre respiration&nbsp;: on inspire, on monte&nbsp;; on
           expire, on descend. Chaque cours est différent. Vous sortez de la séance un peu essoufflé, mais l'esprit léger.
         </p>
-        <p class="pour-vous">C'est pour vous si…</p>
+        <div class="encadre">
+          <p class="pour-vous">C'est pour vous si…</p>
         <ul>
           <li><b>vous avez besoin de vous défouler</b>&nbsp;: le mouvement continu libère les tensions&nbsp;;</li>
           <li>
@@ -225,6 +230,7 @@ const donneesPage = {
           </li>
           <li><b>vous aimez la variété</b>&nbsp;: chaque cours est différent.</li>
         </ul>
+        </div>
 
         <h2>L'Ashtanga Yoga&nbsp;: pour les amoureux de la régularité</h2>
         <p>
@@ -232,7 +238,8 @@ const donneesPage = {
           répétitif, mais c'est justement sa force&nbsp;: séance après séance, vous voyez vos progrès. C'est exigeant, et
           très gratifiant.
         </p>
-        <p class="pour-vous">C'est pour vous si…</p>
+        <div class="encadre">
+          <p class="pour-vous">C'est pour vous si…</p>
         <ul>
           <li>
             <b>vous aimez les repères</b>&nbsp;: la même série, séance après séance, rassure et structure&nbsp;;
@@ -243,6 +250,7 @@ const donneesPage = {
           </li>
           <li><b>vous aimez les défis</b>&nbsp;: c'est exigeant, mais très gratifiant.</li>
         </ul>
+        </div>
 
         <h2>Le Yin Yoga&nbsp;: pour apprendre à ralentir</h2>
         <p>
@@ -250,7 +258,8 @@ const donneesPage = {
           petit à petit, la respiration s'apaise. Le Yin, c'est un peu l'art de ne rien faire… et c'est plus profond
           qu'il n'y paraît.
         </p>
-        <p class="pour-vous">C'est pour vous si…</p>
+        <div class="encadre">
+          <p class="pour-vous">C'est pour vous si…</p>
         <ul>
           <li>
             <b>vous êtes stressé ou fatigué</b>&nbsp;: les postures longues et douces invitent au relâchement&nbsp;;
@@ -263,6 +272,7 @@ const donneesPage = {
             <b>vous avez besoin d'un moment rien que pour vous</b>&nbsp;: le Yin apprend à ralentir et à lâcher prise.
           </li>
         </ul>
+        </div>
 
         <h2>En résumé</h2>
         <ul class="resume">
@@ -346,10 +356,17 @@ const donneesPage = {
   .retour {
     text-decoration: none;
   }
+  .encadre {
+    background: var(--papier);
+    border-radius: 16px;
+    border-left: 3px solid var(--soleil);
+    padding: 18px 20px;
+    display: grid;
+    gap: 10px;
+  }
   .pour-vous {
     font-weight: 700;
-    color: var(--marine) !important;
-    margin-top: 4px;
+    color: var(--marine);
   }
   .match {
     display: grid;
