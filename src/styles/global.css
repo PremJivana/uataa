@@ -74,6 +74,8 @@ section .in{padding-block:52px;display:grid;gap:28px}
 .apropos .in{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center}
 .apropos .texte{display:grid;gap:14px}
 .apropos p{color:var(--texte-doux);max-width:36em}
+.apropos .diwali{display:flex;align-items:center;gap:12px;color:var(--texte-doux);font-size:.9em;text-decoration:none;max-width:36em}
+.apropos .diwali img{width:64px;height:auto;flex:none}
 
 .lieu .in{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .lieu dl,.lieu-dl{margin:0;display:grid;gap:12px}

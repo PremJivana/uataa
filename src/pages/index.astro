@@ -8,6 +8,7 @@ import logo from '../assets/logo.png';
 import cours from '../assets/cours.jpg';
 import meditation from '../assets/meditation.jpg';
 import salle from '../assets/salle.jpg';
+import diwali from '../assets/diwali-yoga.png';
 
 const imagesThemes = import.meta.glob<{ default: ImageMetadata }>('../assets/themes/*.{png,jpg,jpeg,webp}', { eager: true });
 const imageTheme = pc.image ? imagesThemes[`../assets/themes/${pc.image}`]?.default : undefined;
@@ -117,6 +118,10 @@ const jourCours = finCours
           en France. Je donne des cours pour l'association{' '}
           <a class="lien" href={site.association} target="_blank" rel="noopener">Diwali Yoga Tahiti</a> depuis août 2026.
         </p>
+        <a class="diwali" href={site.association} target="_blank" rel="noopener">
+          <Image src={diwali} alt="Logo de Diwali Yoga" width={64} height={63} />
+          <span>Cours donnés au sein de l'association Diwali Yoga Tahiti</span>
+        </a>
         <p>
           Comme beaucoup, j'ai un quotidien bien rempli. La pratique m'apporte plus d'énergie, une meilleure
           concentration et davantage de calme pour le traverser.
