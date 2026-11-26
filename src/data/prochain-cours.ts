@@ -6,11 +6,11 @@
 // et écris son nom ci-dessous. Sans image, mets image: ''.
 
 export const prochainCours = {
-  date: '2026-11-23',
-  image: 'triangle-inferieur.png',
-  surtitre: 'Chakras 1, 2 et 3',
-  theme: 'Triangle inférieur',
-  accroche: "Libérer et purifier l'énergie de vie",
+  date: '2026-11-30',
+  image: 'bouclier-energie.png',
+  surtitre: 'Kriya de protection',
+  theme: "Bouclier d'énergie",
+  accroche: 'Rayonner, protégé·e et ancré·e',
   texte:
-    "Lundi, on travaille le triangle inférieur : les trois premiers chakras, racine, sacré et nombril. Un kriya pour libérer les tensions, purifier et faire circuler l'énergie de vie, et retrouver ancrage, fluidité et vitalité.",
+    "Lundi, on pratique un kriya de protection pour renforcer notre champ d'énergie, l'aura. Un bouclier pour rayonner, se sentir protégé·e et ancré·e, et garder son équilibre face aux sollicitations du quotidien.",
 };
