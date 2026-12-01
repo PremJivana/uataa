@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lien } from '../../data/site';
+import { manas, gunas, afficherTitres, mentionManas, avertissementManas } from '../../data/manas-prakriti';
+
+const groupes = (['sattva', 'rajas', 'tamas'] as const).map((g) => ({
+  cle: g,
+  ...gunas[g],
+  archetypes: manas.archetypes.filter((a) => a.guna === g),
+}));
+---
+
+<Base
+  titre="Manas Prakriti, la nature de votre mental : questionnaire des 16 archétypes | Uataa"
+  description="Découvrez la manas prakriti, la nature du mental en ayurvéda, à travers les 16 archétypes de la Charaka Samhitâ. Questionnaire en ligne gratuit et confidentiel."
+>
+  <div class="entete band">
+    <div class="in">
+      <p class="sur">Manas Prakriti</p>
+      <h1>Manas Prakriti, la nature de votre mental</h1>
+      <p class="accroche">Et si vos réactions n'étaient pas des défauts, mais le langage de votre nature profonde&nbsp;?</p>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="in">
+      <div class="prose">
+        <p>
+          En ayurvéda, on parle souvent des doshas, la nature du corps. La manas prakriti, c'est la nature du mental&nbsp;:
+          la façon dont vous pensez, ressentez et réagissez depuis toujours. Le grand texte de l'ayurvéda, la Charaka
+          Samhitâ, la décrit à travers 16 archétypes. Les connaître, c'est arrêter de lutter contre soi-même et apprendre
+          à s'appuyer sur ce qui est déjà là.
+        </p>
+      </div>
+      <div><a class="btn" href={lien('manas-prakriti/questionnaire/')}>Faire le questionnaire</a></div>
+    </div>
+  </section>
+
+  <section class="band etats-section">
+    <div class="in">
+      <h2>Trois états du mental</h2>
+      <div class="etats">
+        <div class="etat sattva">
+          <h3>Sattva, le mental équilibré</h3>
+          <p>Clair et posé, il voit la situation telle qu'elle est et choisit sa réponse. C'est là que se trouvent vos forces naturelles.</p>
+        </div>
+        <div class="etat rajas">
+          <h3>Rajas, le mental en excès</h3>
+          <p>Il veut, il pousse, il réagit fort. C'est l'élan qui fait avancer, et c'est aussi là que se dessine votre chemin de croissance.</p>
+        </div>
+        <div class="etat tamas">
+          <h3>Tamas, le mental en retrait</h3>
+          <p>Il freine, se protège, s'accroche à ce qu'il connaît. Ce sont vos freins, des réflexes très anciens de survie, qui méritent d'être compris plutôt que combattus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="prose">
+        <h2>Les 16 archétypes</h2>
+        <p>
+          Chacun de nous porte un archétype dominant dans chacun de ces trois états. Votre profil se lit donc en trois
+          mots&nbsp;: une force, un chemin, un frein. Par exemple&nbsp;: Indra, Sarpa, Vânaspatya.
+        </p>
+      </div>
+      <div class="groupes">
+        {groupes.map((g) => (
+          <div class={`groupe ${g.cle}`}>
+            <p class="groupe-titre">{g.role} <span>({g.nom}, {g.image})</span></p>
+            <ul>
+              {g.archetypes.map((a) => (
+                <li><b>{a.nom}</b>{afficherTitres && <> {a.titre}</>}</li>
+              ))}
+            </ul>
+            {g.cle === 'rajas' && afficherTitres && (
+              <p class="rassure">Ces noms viennent de la tradition. Ils décrivent un mental qui s'est emballé pour se protéger, pas une personne mauvaise.</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band questionnaire-bloc">
+    <div class="in">
+      <div class="bloc">
+        <h2>Le questionnaire</h2>
+        <p>112 phrases, une vingtaine de minutes, au calme. À la fin, vous découvrez vos trois archétypes, avec une courte description de chacun.</p>
+        <p>Vos réponses ne quittent jamais votre appareil&nbsp;: rien n'est envoyé ni enregistré, et tout s'efface quand vous fermez la page.</p>
+        <div><a class="btn" href={lien('manas-prakriti/questionnaire/')}>Faire le questionnaire</a></div>
+      </div>
+      <div class="prose">
+        <p>Une question sur le questionnaire ou sur vos résultats&nbsp;? Écrivez-moi.</p>
+        <div><a class="btn clair" href={lien('contact/')}>Me contacter</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pied-manas">
+    <div class="in">
+      <p>{avertissementManas}</p>
+      <p>{mentionManas}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .accroche{font-family:var(--titre);font-style:italic;font-size:1.4rem;line-height:1.3;max-width:30em;color:var(--texte-doux)}
+  .etats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .etat{background:var(--papier);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start;border-top:4px solid}
+  .etat p{color:var(--texte-doux)}
+  .etat h3{font-size:1.45rem}
+  .sattva{border-color:var(--soleil)}
+  .rajas{border-color:var(--bleu)}
+  .tamas{border-color:var(--marine)}
+  .groupes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
+  .groupe{border-left:3px solid;padding-left:16px;display:grid;gap:8px}
+  .groupe-titre{font-weight:700}
+  .groupe-titre span{font-weight:400;color:var(--texte-doux)}
+  .groupe ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .groupe li{color:var(--texte-doux)}
+  .groupe li b{color:var(--texte)}
+  .rassure{font-size:.9rem;font-style:italic;color:var(--texte-doux)}
+  .questionnaire-bloc .in{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center}
+  .pied-manas .in{padding-block:8px 48px;gap:6px}
+  .pied-manas p{font-size:.88rem;color:var(--texte-doux)}
+</style>

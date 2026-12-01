@@ -36,6 +36,7 @@ export const menu = [
   { href: '', label: 'Accueil' },
   { href: 'kundalini-yoga/', label: 'Kundalini Yoga' },
   { href: 'planning-tarifs/', label: 'Planning et tarifs' },
+  { href: 'manas-prakriti/', label: 'Manas Prakriti' },
   { href: 'blog/', label: 'Blog' },
   { href: 'contact/', label: 'Contact' },
 ];

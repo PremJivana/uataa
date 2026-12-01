@@ -1,0 +1,215 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lien } from '../../data/site';
+import { manas, gunas, afficherTitres, mentionManas, avertissementManas } from '../../data/manas-prakriti';
+
+// Tout le calcul se fait dans la page : rien n'est envoyé, rien n'est conservé (ni cookie, ni stockage local).
+const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/') };
+---
+
+<Base
+  titre="Questionnaire Manas Prakriti : découvrez vos 3 archétypes | Uataa"
+  description="112 phrases pour découvrir vos forces naturelles, votre chemin de croissance et vos freins selon les 16 archétypes de la Charaka Samhitâ. Gratuit, rien n'est enregistré."
+>
+  <div class="entete band">
+    <div class="in">
+      <p class="sur"><a href={lien('manas-prakriti/')}>Manas Prakriti</a></p>
+      <h1>Le questionnaire</h1>
+      <p class="lead">
+        Pour chaque phrase, choisissez à quel point elle vous ressemble, de 1 à 6. <b>Répondez selon ce qui est vrai pour
+        vous depuis longtemps</b>, pas seulement ces dernières semaines. Il n'y a pas de bonne réponse&nbsp;: allez à
+        l'instinct. Comptez une vingtaine de minutes.
+      </p>
+    </div>
+  </div>
+
+  <section class="band mp">
+    <div class="in">
+      <noscript><p class="mp-note">Le questionnaire a besoin de JavaScript pour fonctionner.</p></noscript>
+      <div id="mp-questions">
+        <div class="mp-progres" aria-hidden="true"><i id="mp-barre"></i></div>
+        <p class="mp-info" id="mp-info"></p>
+        <ol class="mp-echelle" aria-label="L'échelle de réponse">
+          {manas.echelle.map((l, i) => <li><b>{i + 1}</b> {l}</li>)}
+        </ol>
+        <div id="mp-liste"></div>
+        <p class="mp-alerte" id="mp-alerte" role="status"></p>
+        <div class="mp-pages">
+          <button class="btn clair" id="mp-prec" type="button">Précédent</button>
+          <button class="btn" id="mp-suiv" type="button">Suivant</button>
+        </div>
+      </div>
+      <div id="mp-resultats" hidden></div>
+      <p class="mp-note">
+        <b>Confidentialité.</b> Vos réponses ne quittent jamais votre appareil&nbsp;: rien n'est envoyé ni enregistré, et
+        tout s'efface quand vous fermez ou rechargez la page.
+      </p>
+    </div>
+  </section>
+
+  <section class="band pied-manas">
+    <div class="in">
+      <p>{avertissementManas}</p>
+      <p>{mentionManas}</p>
+    </div>
+  </section>
+
+  <script type="application/json" id="mp-donnees" set:html={JSON.stringify(donnees)} />
+  <script is:inline>
+    (function () {
+      var D = JSON.parse(document.getElementById('mp-donnees').textContent);
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var items = {};
+      D.archetypes.forEach(function (a) { a.items.forEach(function (it) { items[it.id] = { a: a, it: it }; }); });
+      var total = D.pages.length * D.pages[0].length;
+      var rep = {}; // réponses, uniquement en mémoire
+      var page = 0;
+
+      function nbRep() { return Object.keys(rep).length; }
+      function nom(a) { return D.afficherTitres ? a.nom + ' ' + a.titre : a.nom; }
+
+      function afficher() {
+        var ids = D.pages[page];
+        var debut = page * ids.length;
+        $('mp-liste').innerHTML = ids.map(function (id, k) {
+          var v = rep[id];
+          return '<div class="mp-q" id="q-' + id + '"><p><span class="mp-n">' + (debut + k + 1) + '.</span> ' + esc(items[id].it.texte) + '</p>' +
+            '<div class="mp-points" role="group" aria-label="Réponse à la phrase ' + (debut + k + 1) + '">' +
+            [1, 2, 3, 4, 5, 6].map(function (x) {
+              return '<button type="button" class="mp-point" data-id="' + id + '" data-v="' + x + '" aria-pressed="' + (v === x) + '" title="' + esc(D.echelle[x - 1]) + '">' + x + '</button>';
+            }).join('') + '</div><p class="mp-bornes"><span>Pas du tout moi</span><span>Tout à fait moi</span></p></div>';
+        }).join('');
+        $('mp-prec').hidden = page === 0;
+        $('mp-suiv').textContent = page === D.pages.length - 1 ? 'Voir mes résultats' : 'Suivant';
+        $('mp-alerte').textContent = '';
+        progres();
+      }
+
+      function progres() {
+        var n = nbRep();
+        $('mp-barre').style.width = (100 * n / total) + '%';
+        $('mp-info').textContent = 'Page ' + (page + 1) + ' sur ' + D.pages.length + ' · ' + n + ' réponse' + (n > 1 ? 's' : '') + ' sur ' + total;
+      }
+
+      $('mp-liste').addEventListener('click', function (e) {
+        var b = e.target.closest('.mp-point');
+        if (!b) return;
+        rep[b.dataset.id] = Number(b.dataset.v);
+        b.parentNode.querySelectorAll('.mp-point').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        b.closest('.mp-q').classList.remove('manque');
+        progres();
+      });
+
+      function haut() { window.scrollTo(0, $('mp-questions').getBoundingClientRect().top + window.scrollY - 100); }
+
+      $('mp-prec').onclick = function () { if (page > 0) { page--; afficher(); haut(); } };
+      $('mp-suiv').onclick = function () {
+        var manquants = D.pages[page].filter(function (id) { return !rep[id]; });
+        if (manquants.length) {
+          manquants.forEach(function (id) { $('q-' + id).classList.add('manque'); });
+          $('mp-alerte').textContent = manquants.length === 1 ? 'Il reste une phrase sans réponse sur cette page.' : 'Il reste ' + manquants.length + ' phrases sans réponse sur cette page.';
+          $('q-' + manquants[0]).scrollIntoView({ block: 'center' });
+          return;
+        }
+        if (page < D.pages.length - 1) { page++; afficher(); haut(); } else { resultats(); }
+      };
+
+      function scores() {
+        return D.archetypes.map(function (a) {
+          var s = a.items.reduce(function (t, it) { var v = rep[it.id]; return t + (it.inverse ? 7 - v : v); }, 0);
+          return { a: a, s: s };
+        });
+      }
+
+      function resultats() {
+        var sc = scores();
+        var h = '<h2>Vos trois archétypes</h2><p class="mp-sous">Ce sont des pistes, pas des étiquettes. Chaque score va de 7 à 42.</p><div class="mp-cartes">';
+        ['sattva', 'rajas', 'tamas'].forEach(function (g) {
+          var liste = sc.filter(function (x) { return x.a.guna === g; }).sort(function (x, y) { return y.s - x.s; });
+          var p = liste[0];
+          var proches = liste.slice(1).filter(function (x) { return p.s - x.s <= 2; });
+          h += '<article class="mp-carte ' + g + '"><header><small>' + esc(D.gunas[g].role) + ' · ' + esc(D.gunas[g].nom) + '</small><h3>' + esc(p.a.nom) + '</h3>' +
+            (D.afficherTitres ? '<p class="mp-titre">' + esc(p.a.titre) + '</p>' : '') + '</header><div class="mp-corps"><ul>' +
+            p.a.description.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+            '<p class="mp-cle">Mot clé&nbsp;: <i>' + esc(p.a.motCle) + '</i></p><p class="mp-cle">Score&nbsp;: ' + p.s + ' sur 42</p>' +
+            (proches.length ? '<p class="mp-proche">Très proche&nbsp;: ' + proches.map(function (x) { return esc(nom(x.a)) + ' (' + x.s + ')'; }).join(', ') + '</p>' : '') +
+            (g === 'rajas' && D.afficherTitres ? '<p class="mp-rassure">Ces noms viennent de la tradition. Ils décrivent un mental qui s\'est emballé pour se protéger, pas une personne mauvaise.</p>' : '') +
+            '</div></article>';
+        });
+        h += '</div><h2 class="mp-h2">Tous vos scores</h2><div class="mp-barres">';
+        ['sattva', 'rajas', 'tamas'].forEach(function (g) {
+          h += '<div class="' + g + '"><h3>' + esc(D.gunas[g].role) + '</h3>' + sc.filter(function (x) { return x.a.guna === g; }).sort(function (x, y) { return y.s - x.s; }).map(function (x) {
+            return '<div class="mp-barre"><span>' + esc(x.a.nom) + '</span><span class="mp-piste"><i style="width:' + (100 * (x.s - 7) / 35) + '%"></i></span><span class="mp-val">' + x.s + '</span></div>';
+          }).join('') + '</div>';
+        });
+        h += '</div><p class="mp-sous">Rien n\'est conservé&nbsp;: pour garder vos résultats, imprimez-les ou enregistrez-les en PDF.</p>' +
+          '<div class="mp-pages"><button type="button" class="btn" id="mp-imprimer">Imprimer ou enregistrer en PDF</button><button type="button" class="btn clair" id="mp-recommencer">Recommencer</button></div>';
+        $('mp-resultats').innerHTML = h;
+        $('mp-questions').hidden = true;
+        $('mp-resultats').hidden = false;
+        $('mp-imprimer').onclick = function () { try { window.print(); } catch (e) {} };
+        $('mp-recommencer').onclick = function () { rep = {}; page = 0; $('mp-resultats').hidden = true; $('mp-resultats').innerHTML = ''; $('mp-questions').hidden = false; afficher(); haut(); };
+        haut();
+      }
+
+      window.addEventListener('beforeunload', function (e) {
+        if (nbRep() > 0 && $('mp-resultats').hidden) { e.preventDefault(); e.returnValue = ''; }
+      });
+
+      afficher();
+    })();
+  </script>
+</Base>
+
+<style is:global>
+  .mp .in{gap:20px}
+  .mp-progres{height:8px;background:var(--trait);border-radius:4px;overflow:hidden}
+  .mp-progres i{display:block;height:100%;background:var(--soleil);transition:width .2s}
+  .mp-info{color:var(--texte-doux);font-size:.9rem;margin-top:8px}
+  .mp-echelle{list-style:none;margin:16px 0 0;padding:14px 16px;background:var(--papier);border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 16px;font-size:.88rem;color:var(--texte-doux)}
+  .mp-echelle b{color:var(--marine);margin-right:4px}
+  .mp-q{padding-block:18px;border-bottom:1px solid var(--trait);display:grid;gap:12px}
+  .mp-q.manque{background:rgba(255,185,11,.12);box-shadow:-12px 0 0 rgba(255,185,11,.12),12px 0 0 rgba(255,185,11,.12)}
+  .mp-n{color:var(--texte-doux);font-weight:700;font-size:.9rem}
+  .mp-points{display:flex;gap:8px;max-width:360px;justify-content:space-between}
+  .mp-point{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--trait);background:#fff;color:var(--marine);font:700 1rem var(--corps);cursor:pointer;flex:none}
+  .mp-point:hover{border-color:var(--bleu)}
+  .mp-point[aria-pressed="true"]{background:var(--soleil);border-color:var(--soleil)}
+  .mp-point:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+  .mp-bornes{display:flex;justify-content:space-between;max-width:360px;font-size:.76rem;color:var(--texte-doux);margin-top:-6px}
+  .mp-alerte{color:var(--marine);font-weight:700;min-height:1.6em;margin-top:12px}
+  .mp-pages{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:8px}
+  .mp-pages [hidden]{display:none}
+  .mp-note{font-size:.88rem;color:var(--texte-doux)}
+  #mp-resultats{display:grid;gap:16px}
+  #mp-resultats[hidden]{display:none}
+  .mp-sous{color:var(--texte-doux)}
+  .mp-h2{margin-top:20px}
+  .mp-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .mp-carte{background:var(--papier);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .mp-carte header{padding:18px 20px;color:#fff}
+  .mp-carte.sattva header{background:var(--soleil);color:var(--marine)}
+  .mp-carte.rajas header{background:var(--bleu)}
+  .mp-carte.tamas header{background:var(--marine)}
+  .mp-carte small{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .mp-carte h3{font-size:2.1rem;margin-top:4px}
+  .mp-titre{font-family:var(--titre);font-style:italic;font-size:1.2rem}
+  .mp-corps{padding:18px 20px;display:grid;gap:10px;align-content:start}
+  .mp-corps ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--texte-doux)}
+  .mp-cle{font-size:.9rem;color:var(--texte-doux)}
+  .mp-proche{font-size:.9rem;border-top:1px dashed var(--trait);padding-top:10px}
+  .mp-rassure{font-size:.86rem;font-style:italic;color:var(--texte-doux)}
+  .mp-barres{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+  .mp-barres h3{font-size:1.3rem;margin-bottom:8px}
+  .mp-barre{display:grid;grid-template-columns:6.5em 1fr 2em;gap:8px;align-items:center;font-size:.9rem;margin:6px 0}
+  .mp-piste{height:10px;background:var(--trait);border-radius:5px;overflow:hidden}
+  .mp-piste i{display:block;height:100%;border-radius:5px}
+  .sattva .mp-piste i{background:var(--soleil)}
+  .rajas .mp-piste i{background:var(--bleu)}
+  .tamas .mp-piste i{background:var(--marine)}
+  .mp-val{text-align:right;font-variant-numeric:tabular-nums}
+  .pied-manas .in{padding-block:8px 48px;gap:6px}
+  .pied-manas p{font-size:.88rem;color:var(--texte-doux)}
+  @media print{header.band,footer.band,.mp-pages,.mp-note,.entete .lead{display:none!important}.mp-carte{break-inside:avoid;border:1px solid var(--trait)}.mp-carte header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.mp-piste i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
