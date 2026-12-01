@@ -137,12 +137,6 @@ const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/
             (g === 'rajas' && D.afficherTitres ? '<p class="mp-rassure">Ces noms viennent de la tradition. Ils décrivent un mental qui s\'est emballé pour se protéger, pas une personne mauvaise.</p>' : '') +
             '</div></article>';
         });
-        h += '</div><h2 class="mp-h2">Tous vos scores</h2><div class="mp-barres">';
-        ['sattva', 'rajas', 'tamas'].forEach(function (g) {
-          h += '<div class="' + g + '"><h3>' + esc(D.gunas[g].role) + '</h3>' + sc.filter(function (x) { return x.a.guna === g; }).sort(function (x, y) { return y.s - x.s; }).map(function (x) {
-            return '<div class="mp-barre"><span>' + esc(x.a.nom) + '</span><span class="mp-piste"><i style="width:' + (100 * (x.s - 7) / 35) + '%"></i></span><span class="mp-val">' + x.s + '</span></div>';
-          }).join('') + '</div>';
-        });
         h += '</div><p class="mp-sous">Rien n\'est conservé&nbsp;: pour garder vos résultats, imprimez-les ou enregistrez-les en PDF.</p>' +
           '<div class="mp-pages"><button type="button" class="btn" id="mp-imprimer">Imprimer ou enregistrer en PDF</button><button type="button" class="btn clair" id="mp-recommencer">Recommencer</button></div>';
         $('mp-resultats').innerHTML = h;
