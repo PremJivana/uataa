@@ -968,6 +968,7 @@ export const gunas = {
   tamas: { nom: 'Tamas', image: 'le mental en retrait', role: 'Vos freins' },
 } as const;
 
-export const mentionManas = 'Questionnaire inspiré de Morgane Vasoni, qui a donné la formation sur le sujet.';
+export const mentionManas =
+  'Questionnaire inspiré de la formation Manas Prakriti, proposée par Morgane Vasoni, praticienne en ayurvéda, spécialisée en psychologie ayurvédique (bhûtavidyâ).';
 export const avertissementManas =
   'Cet outil de connaissance de soi ne remplace pas un accompagnement médical ou thérapeutique.';
