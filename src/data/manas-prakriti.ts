@@ -960,7 +960,7 @@ export const manas = {
 } as const;
 
 // Afficher les titres français (« le Tyran », « le Vampire »…) à côté des noms sanskrits.
-export const afficherTitres = import.meta.env.PUBLIC_MANAS_TITRES !== 'false';
+export const afficherTitres = true;
 
 export const gunas = {
   sattva: { nom: 'Sattva', image: 'le mental équilibré', role: 'Vos forces naturelles' },
