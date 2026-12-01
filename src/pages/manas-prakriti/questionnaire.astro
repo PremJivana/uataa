@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { lien } from '../../data/site';
+import { lien, site } from '../../data/site';
 import { manas, gunas, afficherTitres, mentionManas, avertissementManas } from '../../data/manas-prakriti';
 
 // Tout le calcul se fait dans la page : rien n'est envoyé, rien n'est conservé (ni cookie, ni stockage local).
-const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/') };
+const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/'), whatsapp: site.whatsapp, reserver: lien('planning-tarifs/#reservation') };
 ---
 
 <Base
@@ -137,7 +137,10 @@ const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/
             (g === 'rajas' && D.afficherTitres ? '<p class="mp-rassure">Ces noms viennent de la tradition. Ils décrivent un mental qui s\'est emballé pour se protéger, pas une personne mauvaise.</p>' : '') +
             '</div></article>';
         });
-        h += '</div><p class="mp-sous">Rien n\'est conservé&nbsp;: pour garder vos résultats, imprimez-les ou enregistrez-les en PDF.</p>' +
+        h += '</div><div class="mp-suite">' +
+          '<div class="mp-suite-bloc"><h3>Vos résultats vous interpellent&nbsp;?</h3><p>Je serai heureuse d\'en parler avec vous.</p><a class="btn clair" href="' + esc(D.whatsapp) + '" target="_blank" rel="noopener">Me contacter</a></div>' +
+          '<div class="mp-suite-bloc"><h3>Prendre soin de votre mental au quotidien</h3><p>Venez découvrir le Kundalini Yoga&nbsp;: la première séance est offerte.</p><a class="btn" href="' + esc(D.reserver) + '">Réserver ma séance offerte</a></div>' +
+          '</div><p class="mp-sous">Rien n\'est conservé&nbsp;: pour garder vos résultats, imprimez-les ou enregistrez-les en PDF.</p>' +
           '<div class="mp-pages"><button type="button" class="btn" id="mp-imprimer">Imprimer ou enregistrer en PDF</button><button type="button" class="btn clair" id="mp-recommencer">Recommencer</button></div>';
         $('mp-resultats').innerHTML = h;
         $('mp-questions').hidden = true;
@@ -179,6 +182,11 @@ const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/
   #mp-resultats{display:grid;gap:16px}
   #mp-resultats[hidden]{display:none}
   .mp-sous{color:var(--texte-doux)}
+  .mp-suite{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:8px}
+  .mp-suite-bloc{background:var(--bleu-doux);border-radius:18px;padding:22px;display:grid;gap:10px;justify-items:start;align-content:start}
+  .mp-suite-bloc h3{font-size:1.45rem}
+  .mp-suite-bloc p{color:var(--texte-doux)}
+  @media print{.mp-suite{display:none!important}}
   .mp-h2{margin-top:20px}
   .mp-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
   .mp-carte{background:var(--papier);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
