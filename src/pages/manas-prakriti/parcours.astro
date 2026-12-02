@@ -1,0 +1,277 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lien } from '../../data/site';
+import { manas, afficherTitres } from '../../data/manas-prakriti';
+import { parcours, mentionParcours, avertissementParcours } from '../../data/parcours';
+
+// Tout se passe dans la page : rien n'est envoyé. Par défaut rien n'est gardé ;
+// si la personne coche « Garder… », son parcours reste dans le stockage local de son appareil.
+const A = Object.fromEntries(
+  manas.archetypes.map((a) => [a.id, { nom: a.nom, titre: a.titre, g: a.guna, ...parcours[a.id] }]),
+);
+const donnees = { A, afficherTitres };
+---
+
+<Base
+  titre="Mon parcours en trois semaines · Manas Prakriti | Uataa"
+  description="Une semaine pour chacun de vos trois archétypes Manas Prakriti, une petite pratique par jour."
+  noindex
+>
+  <div class="entete band">
+    <div class="in">
+      <p class="sur"><a href={lien('manas-prakriti/')}>Manas Prakriti</a></p>
+      <h1>Mon parcours en trois semaines</h1>
+      <p class="lead">
+        Une semaine pour chacun de vos trois archétypes, une petite pratique par jour. Choisissez les archétypes trouvés
+        au <a class="lien" href={lien('manas-prakriti/questionnaire/')}>questionnaire</a>, puis avancez à votre rythme.
+      </p>
+    </div>
+  </div>
+
+  <section class="band pc">
+    <div class="in">
+      <noscript><p class="pc-hint">Le parcours a besoin de JavaScript pour fonctionner.</p></noscript>
+      <div class="pc-reglages">
+        <div>
+          <h2 class="pc-h">Mes trois archétypes, dans l'ordre des semaines</h2>
+          <div class="pc-choix" id="pc-choix"></div>
+        </div>
+        <div class="pc-cote">
+          <div><label for="pc-debut">Date de début</label><input type="date" id="pc-debut" /></div>
+          <label class="pc-garder"><input type="checkbox" id="pc-garder" /> <span>Garder mon parcours et mes notes sur cet appareil</span></label>
+          <p class="pc-hint">Par défaut, rien n'est gardé&nbsp;: tout s'efface quand vous fermez la page. Rien n'est jamais envoyé.</p>
+        </div>
+      </div>
+      <p class="pc-hint">
+        Conseil&nbsp;: commencez par vos forces naturelles. On sort d'un frein en s'appuyant sur sa force, pas en luttant
+        contre lui. Vous pouvez changer l'ordre avec les flèches.
+      </p>
+
+      <div class="pc-mala" id="pc-mala"></div>
+      <p class="pc-compte" id="pc-compte"></p>
+
+      <article class="pc-jour" id="pc-jour"></article>
+      <div class="pc-nav">
+        <button class="btn clair" type="button" id="pc-prec">Jour précédent</button>
+        <button class="btn clair" type="button" id="pc-copier">Copier mon carnet</button>
+        <button class="btn clair" type="button" id="pc-suiv">Jour suivant</button>
+      </div>
+      <p class="pc-statut" id="pc-statut" role="status"></p>
+    </div>
+  </section>
+
+  <section class="band pied-manas">
+    <div class="in">
+      <p>{avertissementParcours}</p>
+      <p>Vos notes restent sur votre appareil&nbsp;: rien n'est envoyé ni partagé.</p>
+      <p>{mentionParcours}</p>
+    </div>
+  </section>
+
+  <script type="application/json" id="pc-donnees" set:html={JSON.stringify(donnees)} />
+  <script is:inline>
+    (function () {
+      var D = JSON.parse(document.getElementById('pc-donnees').textContent);
+      var A = D.A;
+      var G = {
+        sattva: { label: 'Forces naturelles', img: 'le mental équilibré' },
+        rajas: { label: 'Chemin de croissance', img: 'le mental en excès' },
+        tamas: { label: 'Freins', img: 'le mental en retrait' }
+      };
+      var JOURS = ['Rencontrer', 'Observer', 'Respirer', 'Écrire', 'Agir', 'Relier', 'Faire le bilan'];
+      var PAR_G = { sattva: [], rajas: [], tamas: [] };
+      Object.keys(A).forEach(function (k) { PAR_G[A[k].g].push(k); });
+      var CLE = 'parcours-manas-3-semaines';
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var nomComplet = function (a) { return D.afficherTitres ? a.nom + ', ' + a.titre : a.nom; };
+      function auj() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+      var S = { ordre: ['sattva', 'rajas', 'tamas'], sel: { sattva: 'indra', rajas: 'sarpa', tamas: 'vanaspatya' }, debut: auj(), fait: {}, notes: {}, garder: false, exemple: true };
+      var cur = 1;
+
+      try {
+        var brut = localStorage.getItem(CLE);
+        if (brut) { var o = JSON.parse(brut); if (o && o.sel && o.ordre) S = Object.assign(S, o, { garder: true, exemple: false }); }
+      } catch (e) {}
+
+      // Archétypes transmis par le lien des résultats du questionnaire (#s=…&r=…&t=…) : la partie après # ne quitte pas l'appareil.
+      (function () {
+        var h = new URLSearchParams(location.hash.slice(1));
+        var m = { s: 'sattva', r: 'rajas', t: 'tamas' }, ok = false;
+        Object.keys(m).forEach(function (c) { var v = h.get(c); if (v && A[v] && A[v].g === m[c]) { S.sel[m[c]] = v; ok = true; } });
+        if (ok) { S.exemple = false; try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+      })();
+
+      function garder() { if (!S.garder) return; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} }
+      function jourAuj() { var s = new Date(S.debut + 'T00:00:00'), t = new Date(auj() + 'T00:00:00'); var n = Math.floor((t - s) / 864e5) + 1; return Math.min(Math.max(n, 1), 21); }
+      function semaine(n) { var w = Math.floor((n - 1) / 7); var g = S.ordre[w]; return { w: w, g: g, id: S.sel[g], d: (n - 1) % 7 }; }
+      function cleNote(n) { var o = semaine(n); return o.id + '-' + o.d; }
+
+      function choix() {
+        $('pc-choix').innerHTML = S.ordre.map(function (g, i) {
+          return '<div class="pc-choisi ' + g + '"><span class="pc-n">' + (i + 1) + '</span><div><label for="sel-' + g + '">Semaine ' + (i + 1) + ' · ' + G[g].label + '</label>' +
+            '<select id="sel-' + g + '" data-g="' + g + '">' + PAR_G[g].map(function (k) { return '<option value="' + k + '"' + (S.sel[g] === k ? ' selected' : '') + '>' + esc(nomComplet(A[k])) + '</option>'; }).join('') + '</select></div>' +
+            '<div class="pc-fleches"><button type="button" data-haut="' + i + '" aria-label="Monter"' + (i === 0 ? ' disabled' : '') + '>↑</button><button type="button" data-bas="' + i + '" aria-label="Descendre"' + (i === 2 ? ' disabled' : '') + '>↓</button></div></div>';
+        }).join('') + (S.exemple ? '<p class="pc-hint">Exemple affiché&nbsp;: remplacez-le par vos trois archétypes.</p>' : '');
+      }
+
+      function mala() {
+        var t = jourAuj();
+        $('pc-mala').innerHTML = S.ordre.map(function (g, w) {
+          var a = A[S.sel[g]], b = '';
+          for (var d = 0; d < 7; d++) {
+            var n = w * 7 + d + 1, k = S.sel[g] + '-' + d;
+            b += '<button type="button" class="pc-perle' + (S.fait[k] ? ' fait' : '') + (n === t ? ' auj' : '') + '" data-n="' + n + '" aria-label="Jour ' + n + ', ' + JOURS[d] + (S.fait[k] ? ', fait' : '') + '"' + (n === cur ? ' aria-current="true"' : '') + '>' + n + '</button>';
+          }
+          return '<div class="pc-semaine ' + g + '"><div class="pc-wl">Semaine ' + (w + 1) + ' · ' + G[g].label + '</div><div class="pc-wn">' + esc(a.nom) + '</div><div class="pc-perles">' + b + '</div></div>';
+        }).join('');
+        var c = 0; for (var n = 1; n <= 21; n++) if (S.fait[cleNote(n)]) c++;
+        $('pc-compte').textContent = c + ' jour' + (c > 1 ? 's' : '') + ' sur 21 · aujourd\'hui, jour ' + t;
+      }
+
+      function liens(o) {
+        var s = A[S.sel.sattva].nom, r = A[S.sel.rajas].nom, ta = A[S.sel.tamas].nom, appui = A[S.sel.sattva].appui;
+        if (o.g === 'sattva') return { intro: s + ' est votre point d\'appui. C\'est votre façon naturelle de vous ressourcer&nbsp;: ' + appui + '. Les deux autres semaines s\'appuieront sur elle.', q: ['Dans une situation récente où ' + r + ' s\'est emballé, comment ' + s + ' aurait-il pu m\'aider&nbsp;?', 'Et quand ' + ta + ' a mis un frein, quel geste venu de ' + s + ' aurait pu me remettre en mouvement&nbsp;?', 'Quand est-ce que je me ressource le mieux, concrètement&nbsp;?'] };
+        if (o.g === 'rajas') return { intro: r + ' n\'est pas un défaut&nbsp;: c\'est un élan qui cherche quelque chose, et qui s\'emballe pour se protéger. Quand il prend toute la place, revenez à votre force, ' + s + '&nbsp;: ' + appui + '.', q: ['Ce que ' + r + ' cherche au fond (une place, un lien, une sécurité, un regard), comment ' + s + ' pourrait-il me l\'offrir autrement&nbsp;?', 'Est-ce que ' + r + ' et ' + ta + ' se relaient chez moi&nbsp;: l\'excès, puis le retrait&nbsp;?', 'Un moment de la semaine où j\'ai senti l\'élan sans qu\'il m\'emporte&nbsp;:'] };
+        return { intro: 'On ne sort pas d\'un frein en luttant contre lui, mais en s\'appuyant sur sa force. Quand ' + ta + ' se déclenche, revenez à ' + s + '&nbsp;: ' + appui + '.', q: ['Quelle petite action venue de ' + s + ' pourrais-je faire la prochaine fois que ' + ta + ' se déclenche&nbsp;?', 'Est-ce que ' + ta + ' arrive souvent après un moment où ' + r + ' s\'est emballé&nbsp;?', 'De quoi ' + ta + ' me protège-t-il vraiment&nbsp;?'] };
+      }
+
+      function jour() {
+        var o = semaine(cur), a = A[o.id], g = G[o.g];
+        var tete = '<span class="pc-tag">Semaine ' + (o.w + 1) + ' · jour ' + cur + ' · ' + JOURS[o.d] + '</span><h2>' + esc(a.nom) + '</h2>' + (D.afficherTitres ? '<p class="pc-titre">' + esc(a.titre) + '</p>' : '') + '<p class="pc-arch">' + g.label + ' · ' + g.img + '</p>';
+        var corps = '', q = [], qt = 'Pour votre carnet';
+        if (o.d === 0) {
+          var mot = a.mot.split(',');
+          corps = '<p><b>' + esc(a.img) + '</b></p><ul>' + a.desc.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><div class="pc-cle">Mot clé&nbsp;: <b>' + esc(mot[0]) + '</b>,' + esc(mot.slice(1).join(',')) + '</div>' +
+            (o.g === 'rajas' && D.afficherTitres ? '<p class="pc-hint">Ces noms viennent de la tradition. Ils décrivent un mental qui s\'est emballé pour se protéger, pas une personne mauvaise.</p>' : '') +
+            '<p>Aujourd\'hui, lisez ce portrait lentement, deux fois. Ne cherchez pas à être d\'accord avec tout.</p>';
+          q = ['Quelle phrase me ressemble le plus&nbsp;?', 'Laquelle me résiste, ou me dérange&nbsp;?', 'Une situation récente où j\'ai reconnu cet archétype en moi&nbsp;:'];
+        }
+        if (o.d === 1) { corps = '<p>' + esc(a.obs[0]) + '</p><p>Pendant la journée, ou ce soir en repensant à la journée, observez sans juger. Vous regardez, vous ne corrigez pas encore.</p>'; q = a.obs.slice(1).map(esc); qt = 'Trois questions d\'observation'; }
+        if (o.d === 2) {
+          var s = a.souffle;
+          corps = '<h3>' + esc(s.t) + '</h3><p class="pc-hint">' + esc(s.d) + '</p><ol>' + s.s.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' + (s.p ? '<p class="pc-prec">Précautions&nbsp;: ' + esc(s.p) + '</p>' : '');
+          q = ['Comment étais-je avant la pratique&nbsp;?', 'Qu\'est-ce que j\'ai senti pendant&nbsp;?', 'Qu\'est-ce qui a changé après, même un peu&nbsp;?']; qt = 'Après la pratique';
+        }
+        if (o.d === 3) { corps = '<p>Prenez quinze minutes au calme, avec un thé si vous voulez. Écrivez sans vous relire et sans chercher de belles phrases. Une seule question suffit si elle vous emmène loin.</p>'; q = a.journal.map(esc); qt = 'Questions de journal'; }
+        if (o.d === 4) { corps = '<h3>Le geste du jour</h3><p class="pc-geste">' + esc(a.geste) + '</p><p>Un petit geste concret vaut mieux qu\'une grande résolution. Faites-le simplement, puis notez ce qui s\'est passé.</p>'; q = ['Qu\'ai-je fait, concrètement&nbsp;?', 'Comment ça s\'est passé pour moi, pendant et après&nbsp;?', 'Qu\'est-ce que ça m\'apprend&nbsp;?']; }
+        if (o.d === 5) {
+          var l = liens(o);
+          corps = '<p>' + l.intro + '</p><p>Votre profil est un tout&nbsp;: <b>' + esc(A[S.sel.sattva].nom) + '</b> (votre force), <b>' + esc(A[S.sel.rajas].nom) + '</b> (votre chemin) et <b>' + esc(A[S.sel.tamas].nom) + '</b> (votre frein) se parlent tous les jours.</p>';
+          q = l.q; qt = 'Relier vos trois archétypes';
+        }
+        if (o.d === 6) {
+          corps = '<p>Relisez vos notes de la semaine. Puis répondez, simplement.</p><div class="pc-cle">' + esc(a.nom) + ' en une image&nbsp;: <b>' + esc(a.img) + '</b></div>' +
+            (cur < 21 ? '<p class="pc-hint">Demain commence la semaine de ' + esc(A[S.sel[S.ordre[o.w + 1]]].nom) + '.</p>' : '<p><b>Vous avez fini votre parcours.</b> Gardez votre carnet&nbsp;: relisez-le dans un mois, vous verrez ce qui a bougé. Vous pouvez aussi refaire un tour dans un autre ordre.</p>');
+          q = ['Qu\'est-ce que j\'ai découvert sur moi cette semaine&nbsp;?', 'Qu\'est-ce qui a changé, même un peu&nbsp;?', esc(a.bilan), 'La phrase que j\'emporte&nbsp;:']; qt = 'Bilan de la semaine';
+        }
+        var soin = a.care && (o.d === 1 || o.d === 3) ? '<p class="pc-soin">Ce travail peut toucher des choses sensibles. Avancez doucement, et arrêtez-vous si c\'est trop lourd. En parler à quelqu\'un de confiance ou à un professionnel peut aider.</p>' : '';
+        var k = cleNote(cur), fait = !!S.fait[k];
+        $('pc-jour').className = 'pc-jour ' + o.g;
+        $('pc-jour').innerHTML = '<div class="pc-contenu">' + tete + corps + soin + '</div><div><div class="pc-questions"><h3>' + qt + '</h3><ul>' + q.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+          '<label for="pc-note" class="pc-hint">Mon carnet, jour ' + cur + '</label><textarea id="pc-note" placeholder="Écrivez ici ce qui vient…">' + esc(S.notes[k] || '') + '</textarea>' +
+          '<div class="pc-ligne"><button type="button" class="btn' + (fait ? ' clair' : '') + '" id="pc-fait">' + (fait ? 'Fait ✓ (annuler)' : 'Marquer ce jour comme fait') + '</button></div></div>';
+        $('pc-prec').disabled = cur <= 1; $('pc-suiv').disabled = cur >= 21;
+      }
+
+      function tout() { choix(); mala(); jour(); $('pc-debut').value = S.debut; $('pc-garder').checked = S.garder; }
+
+      document.addEventListener('change', function (e) {
+        var t = e.target;
+        if (t.matches('select[data-g]')) { S.sel[t.dataset.g] = t.value; S.exemple = false; garder(); tout(); }
+        if (t.id === 'pc-debut' && t.value) { S.debut = t.value; cur = jourAuj(); garder(); tout(); }
+        if (t.id === 'pc-garder') {
+          S.garder = t.checked;
+          if (S.garder) { S.exemple = false; garder(); choix(); $('pc-statut').textContent = 'Votre parcours et vos notes sont gardés sur cet appareil uniquement.'; }
+          else { try { localStorage.removeItem(CLE); } catch (e) {} $('pc-statut').textContent = 'Plus rien n\'est gardé sur cet appareil.'; }
+        }
+      });
+      document.addEventListener('input', function (e) { if (e.target.id === 'pc-note') { S.notes[cleNote(cur)] = e.target.value; garder(); } });
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('button'); if (!t) return;
+        if (t.dataset.n) { cur = +t.dataset.n; mala(); jour(); $('pc-jour').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        else if (t.dataset.haut !== undefined || t.dataset.bas !== undefined) {
+          var i = +(t.dataset.haut !== undefined ? t.dataset.haut : t.dataset.bas), j = t.dataset.haut !== undefined ? i - 1 : i + 1;
+          var x = S.ordre[i]; S.ordre[i] = S.ordre[j]; S.ordre[j] = x; garder(); tout();
+        }
+        else if (t.id === 'pc-fait') { var k = cleNote(cur); if (S.fait[k]) delete S.fait[k]; else S.fait[k] = 1; garder(); mala(); jour(); }
+        else if (t.id === 'pc-prec' && cur > 1) { cur--; mala(); jour(); }
+        else if (t.id === 'pc-suiv' && cur < 21) { cur++; mala(); jour(); }
+        else if (t.id === 'pc-copier') {
+          var out = 'Mon parcours en trois semaines\n';
+          for (var n = 1; n <= 21; n++) {
+            var o = semaine(n);
+            if (o.d === 0) out += '\n=== Semaine ' + (o.w + 1) + ' : ' + nomComplet(A[o.id]) + ' ===\n';
+            var v = S.notes[cleNote(n)]; if (v && v.trim()) out += '\nJour ' + n + ' · ' + JOURS[o.d] + '\n' + v.trim() + '\n';
+          }
+          var ok = function () { $('pc-statut').textContent = 'Carnet copié. Collez-le dans un document ou un mail à vous-même pour le garder.'; };
+          var ko = function () { $('pc-statut').textContent = 'La copie n\'a pas fonctionné. Sélectionnez le texte de chaque jour pour le copier.'; };
+          try { navigator.clipboard.writeText(out).then(ok, ko); } catch (err) { ko(); }
+        }
+      });
+
+      cur = jourAuj();
+      tout();
+    })();
+  </script>
+</Base>
+
+<style is:global>
+  .pc .in{gap:20px;padding-top:16px}
+  .pc .sattva{--g:var(--soleil);--g-texte:var(--marine)}
+  .pc .rajas{--g:var(--bleu);--g-texte:#fff}
+  .pc .tamas{--g:var(--marine);--g-texte:#fff}
+  .pc-h{font-size:1.5rem;margin-bottom:12px}
+  .pc-reglages{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;background:var(--papier);border-radius:18px;padding:18px}
+  .pc-choix{display:grid;gap:10px}
+  .pc-choisi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:8px 10px;border-left:6px solid var(--g)}
+  .pc-n{font:700 1rem var(--corps);color:var(--marine);width:1.6em;text-align:center}
+  .pc-choisi label{display:block;font-size:.8rem;color:var(--texte-doux);line-height:1.2}
+  .pc-choisi select{font:700 1rem var(--corps);width:100%;border:0;background:none;color:var(--texte);padding:2px 0;min-height:30px}
+  .pc-fleches{display:flex;gap:4px}
+  .pc-fleches button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--trait);background:none;color:var(--marine);cursor:pointer;font-size:16px}
+  .pc-fleches button:disabled{opacity:.25;cursor:default}
+  .pc-cote{display:grid;gap:12px;align-content:start}
+  .pc-cote label{font-size:.88rem;color:var(--texte-doux)}
+  .pc-cote input[type=date]{font:1rem var(--corps);border:1.5px solid var(--trait);border-radius:10px;padding:8px 10px;background:#fff;color:var(--texte);width:100%;margin-top:4px}
+  .pc-garder{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--texte)!important;line-height:1.35}
+  .pc-garder input{width:20px;height:20px;margin-top:1px;accent-color:var(--bleu);flex:none}
+  .pc-hint{font-size:.88rem;color:var(--texte-doux)}
+  .pc-mala{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+  .pc-semaine{border-top:4px solid var(--g);padding-top:10px}
+  .pc-wl{font-size:.85rem;color:var(--texte-doux)}
+  .pc-wn{font-family:var(--titre);font-size:1.5rem;font-weight:600}
+  .pc-perles{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .pc-perle{width:36px;height:36px;border-radius:50%;border:2px solid var(--g);background:var(--papier);color:var(--marine);font:700 .8rem var(--corps);cursor:pointer;display:grid;place-content:center;padding:0;transition:transform .15s}
+  .pc-perle.fait{background:var(--g);color:var(--g-texte)}
+  .pc-perle.auj{box-shadow:0 0 0 3px var(--fond),0 0 0 5px var(--bleu)}
+  .pc-perle[aria-current=true]{transform:scale(1.18)}
+  .pc-compte{font-size:.92rem;color:var(--texte-doux)}
+  .pc-jour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);background:var(--papier);border-radius:20px;padding:clamp(18px,3vw,32px);border-top:8px solid var(--g);scroll-margin-top:100px}
+  .pc-contenu{display:grid;gap:10px;align-content:start}
+  .pc-contenu h2{font-size:2.1rem}
+  .pc-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--bleu)}
+  .pc-titre{font-family:var(--titre);font-style:italic;font-size:1.2rem;margin-top:-6px}
+  .pc-arch{font-size:.9rem;color:var(--texte-doux)}
+  .pc-cle{background:var(--fond);border-radius:12px;padding:10px 14px;font-size:.92rem}
+  .pc-contenu ul,.pc-contenu ol{padding-left:1.2em;margin:0;display:grid;gap:6px;color:var(--texte-doux)}
+  .pc-geste{font-size:1.15rem}
+  .pc-questions{background:var(--bleu-doux);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+  .pc-questions h3{font-size:1.25rem;margin-bottom:4px}
+  .pc-questions ul{padding-left:1.1em;margin:0;display:grid;gap:4px}
+  .pc textarea{width:100%;min-height:190px;font:1rem/1.5 var(--corps);border:1.5px solid var(--trait);border-radius:12px;padding:12px;background:#fff;color:var(--texte);resize:vertical;margin-top:4px}
+  .pc textarea:focus-visible,.pc select:focus-visible,.pc input:focus-visible,.pc button:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+  .pc-ligne{margin-top:12px}
+  .pc .btn{cursor:pointer}
+  .pc .btn:disabled{opacity:.35;cursor:default}
+  .pc-soin{font-size:.88rem;color:var(--texte-doux);border-left:3px solid var(--bleu);padding-left:10px}
+  .pc-prec{font-size:.88rem;color:var(--texte-doux)}
+  .pc-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .pc-statut{font-size:.88rem;color:var(--texte-doux);min-height:1.4em}
+  .pied-manas .in{padding-block:8px 48px;gap:6px}
+  .pied-manas p{font-size:.88rem;color:var(--texte-doux)}
+  @media(max-width:820px){.pc-reglages,.pc-jour{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:640px){.pc-reglages{padding:12px}.pc-choisi{gap:6px;padding:8px 6px 8px 8px}.pc-n{width:1.1em}.pc-fleches button{width:32px;height:32px}.pc-choisi select{font-size:.95rem}.pc-mala{grid-template-columns:minmax(0,1fr);gap:12px}.pc-perles{gap:5px;flex-wrap:nowrap}.pc-perle{width:min(36px,calc((100vw - 70px)/7));height:min(36px,calc((100vw - 70px)/7));font-size:.75rem}.pc-nav .btn{padding:11px 16px;font-size:.92rem}}
+  @media(prefers-reduced-motion:reduce){.pc-perle{transition:none}}
+</style>

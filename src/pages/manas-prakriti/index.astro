@@ -98,6 +98,17 @@ const groupes = (['sattva', 'rajas', 'tamas'] as const).map((g) => ({
     </div>
   </section>
 
+  <section class="band">
+    <div class="in">
+      <div class="bloc-parcours">
+        <p class="sur">Aller plus loin</p>
+        <h2>Mon parcours en trois semaines</h2>
+        <p>Après le questionnaire, prolongez la découverte&nbsp;: une semaine pour chacun de vos trois archétypes, une petite pratique par jour (observer, respirer, écrire, agir). Vos notes restent sur votre appareil.</p>
+        <div><a class="btn clair" href={lien('manas-prakriti/parcours/')}>Découvrir le parcours</a></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band pied-manas">
     <div class="in">
       <p>{avertissementManas}</p>
@@ -124,6 +135,8 @@ const groupes = (['sattva', 'rajas', 'tamas'] as const).map((g) => ({
   .groupe li b{color:var(--texte)}
   .rassure{font-size:.9rem;font-style:italic;color:var(--texte-doux)}
   .questionnaire-bloc .in{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center}
+  .bloc-parcours{background:var(--papier);border-radius:18px;padding:24px;display:grid;gap:12px;border-left:4px solid var(--soleil)}
+  .bloc-parcours p:not(.sur){color:var(--texte-doux);max-width:40em}
   .pied-manas .in{padding-block:8px 48px;gap:6px}
   .pied-manas p{font-size:.88rem;color:var(--texte-doux)}
 </style>

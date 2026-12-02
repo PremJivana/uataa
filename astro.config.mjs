@@ -10,5 +10,6 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
-  integrations: site && indexable ? [sitemap()] : [],
+  // La page du parcours reste hors de Google (réservée à ceux qui ont fait le questionnaire).
+  integrations: site && indexable ? [sitemap({ filter: (page) => !page.includes('/manas-prakriti/parcours/') })] : [],
 });

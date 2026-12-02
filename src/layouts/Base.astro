@@ -11,8 +11,10 @@ interface Props {
   type?: 'website' | 'article';
   /** Données structurées propres à la page, ajoutées à celles du site. */
   donneesPage?: Record<string, unknown>;
+  /** true : page gardée hors des moteurs de recherche. */
+  noindex?: boolean;
 }
-const { titre, description, type = 'website', donneesPage } = Astro.props;
+const { titre, description, type = 'website', donneesPage, noindex = false } = Astro.props;
 
 const actuel = Astro.url.pathname.replace(/\/$/, '');
 const estActif = (href: string) => actuel === lien(href).replace(/\/$/, '');
@@ -53,6 +55,7 @@ const donnees = {
     <title>{titre}</title>
     <meta name="description" content={description} />
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    {indexable && noindex && <meta name="robots" content="noindex" />}
     {canonique && <link rel="canonical" href={canonique} />}
     <meta property="og:type" content={type} />
     <meta property="og:locale" content="fr_FR" />

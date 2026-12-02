@@ -4,7 +4,7 @@ import { lien, site } from '../../data/site';
 import { manas, gunas, afficherTitres, mentionManas, avertissementManas } from '../../data/manas-prakriti';
 
 // Tout le calcul se fait dans la page : rien n'est envoyé, rien n'est conservé (ni cookie, ni stockage local).
-const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/'), whatsapp: site.whatsapp, reserver: lien('planning-tarifs/#reservation') };
+const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/'), whatsapp: site.whatsapp, reserver: lien('planning-tarifs/#reservation'), parcours: lien('manas-prakriti/parcours/') };
 ---
 
 <Base
@@ -124,10 +124,12 @@ const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/
 
       function resultats() {
         var sc = scores();
+        var premiers = {};
         var h = '<h2>Vos trois archétypes</h2><p class="mp-sous">Ce sont des pistes, pas des étiquettes. Chaque score va de 7 à 42.</p><div class="mp-cartes">';
         ['sattva', 'rajas', 'tamas'].forEach(function (g) {
           var liste = sc.filter(function (x) { return x.a.guna === g; }).sort(function (x, y) { return y.s - x.s; });
           var p = liste[0];
+          premiers[g] = p.a.id;
           var proches = liste.slice(1).filter(function (x) { return p.s - x.s <= 2; });
           h += '<article class="mp-carte ' + g + '"><header><small>' + esc(D.gunas[g].role) + ' · ' + esc(D.gunas[g].nom) + '</small><h3>' + esc(p.a.nom) + '</h3>' +
             (D.afficherTitres ? '<p class="mp-titre">' + esc(p.a.titre) + '</p>' : '') + '</header><div class="mp-corps"><ul>' +
@@ -137,7 +139,9 @@ const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/
             (g === 'rajas' && D.afficherTitres ? '<p class="mp-rassure">Ces noms viennent de la tradition. Ils décrivent un mental qui s\'est emballé pour se protéger, pas une personne mauvaise.</p>' : '') +
             '</div></article>';
         });
-        h += '</div><div class="mp-suite">' +
+        // Les archétypes passent après le # : cette partie du lien ne quitte pas l'appareil.
+        var versParcours = D.parcours + '#s=' + premiers.sattva + '&r=' + premiers.rajas + '&t=' + premiers.tamas;
+        h += '</div><div class="mp-parcours"><div><h3>Aller plus loin&nbsp;: mon parcours en trois semaines</h3><p>Une semaine pour chacun de vos trois archétypes, une petite pratique par jour. Vos archétypes sont déjà choisis.</p></div><a class="btn" href="' + esc(versParcours) + '">Commencer mon parcours</a></div><div class="mp-suite">' +
           '<div class="mp-suite-bloc"><h3>Vos résultats vous interpellent&nbsp;?</h3><p>Je serai heureuse d\'en parler avec vous.</p><a class="btn clair" href="' + esc(D.whatsapp) + '" target="_blank" rel="noopener">Me contacter</a></div>' +
           '<div class="mp-suite-bloc"><h3>Prendre soin de votre mental au quotidien</h3><p>Venez découvrir le Kundalini Yoga&nbsp;: la première séance est offerte.</p><a class="btn" href="' + esc(D.reserver) + '">Réserver ma séance offerte</a></div>' +
           '</div><p class="mp-sous">Rien n\'est conservé&nbsp;: pour garder vos résultats, imprimez-les ou enregistrez-les en PDF.</p>' +
@@ -182,6 +186,11 @@ const donnees = { ...manas, gunas, afficherTitres, retour: lien('manas-prakriti/
   #mp-resultats{display:grid;gap:16px}
   #mp-resultats[hidden]{display:none}
   .mp-sous{color:var(--texte-doux)}
+  .mp-parcours{background:var(--papier);border-left:4px solid var(--soleil);border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+  .mp-parcours>div{display:grid;gap:6px;flex:1 1 280px}
+  .mp-parcours h3{font-size:1.45rem}
+  .mp-parcours p{color:var(--texte-doux)}
+  @media print{.mp-parcours{display:none!important}}
   .mp-suite{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:8px}
   .mp-suite-bloc{background:var(--bleu-doux);border-radius:18px;padding:22px;display:grid;gap:10px;justify-items:start;align-content:start}
   .mp-suite-bloc h3{font-size:1.45rem}
