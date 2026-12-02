@@ -119,16 +119,16 @@ const groupes = (['sattva', 'rajas', 'tamas'] as const).map((g) => ({
 <style>
   .accroche{font-family:var(--titre);font-style:italic;font-size:1.4rem;line-height:1.3;max-width:30em;color:var(--texte-doux)}
   .etats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .etat{background:var(--papier);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start;border-top:4px solid}
+  .etat{background:var(--papier);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start;border-top-width:4px;border-top-style:solid}
   .etat p{color:var(--texte-doux)}
   .etat h3{font-size:1.45rem}
   .sattva{border-color:var(--soleil)}
   .rajas{border-color:var(--bleu)}
   .tamas{border-color:var(--marine)}
-  .groupes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
-  .groupe{border-left:3px solid;padding-left:16px;display:grid;gap:8px}
-  .groupe-titre{font-weight:700}
-  .groupe-titre span{font-weight:400;color:var(--texte-doux)}
+  .groupes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:stretch}
+  .groupe{background:var(--papier);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start;border-top-width:4px;border-top-style:solid}
+  .groupe-titre{font-family:var(--titre);font-weight:500;font-size:1.45rem;line-height:1.15}
+  .groupe-titre span{display:block;font-family:var(--corps);font-size:.9rem;color:var(--texte-doux);margin-top:4px}
   .groupe ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
   .groupe li{color:var(--texte-doux)}
   .groupe li b{color:var(--texte)}
