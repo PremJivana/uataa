@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { lien } from '../../data/site';
+import { lien, site } from '../../data/site';
 import { manas, afficherTitres } from '../../data/manas-prakriti';
 import { parcours, mentionParcours, avertissementParcours } from '../../data/parcours';
 
@@ -9,7 +9,7 @@ import { parcours, mentionParcours, avertissementParcours } from '../../data/par
 const A = Object.fromEntries(
   manas.archetypes.map((a) => [a.id, { nom: a.nom, titre: a.titre, g: a.guna, ...parcours[a.id] }]),
 );
-const donnees = { A, afficherTitres };
+const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('planning-tarifs/#reservation') };
 ---
 
 <Base
@@ -29,9 +29,9 @@ const donnees = { A, afficherTitres };
   </div>
 
   <section class="band pc">
-    <div class="in">
+    <div class="in" id="pc-zone">
       <noscript><p class="pc-hint">Le parcours a besoin de JavaScript pour fonctionner.</p></noscript>
-      <div class="pc-reglages">
+      <div class="pc-reglages" id="pc-reglages">
         <div>
           <h2 class="pc-h">Mes trois archétypes, dans l'ordre des semaines</h2>
           <div class="pc-choix" id="pc-choix"></div>
@@ -42,7 +42,7 @@ const donnees = { A, afficherTitres };
           <p class="pc-hint">Par défaut, rien n'est gardé&nbsp;: tout s'efface quand vous fermez la page. Rien n'est jamais envoyé.</p>
         </div>
       </div>
-      <p class="pc-hint">
+      <p class="pc-hint pc-conseil">
         Conseil&nbsp;: commencez par vos forces naturelles. On sort d'un frein en s'appuyant sur sa force, pas en luttant
         contre lui. Vous pouvez changer l'ordre avec les flèches.
       </p>
@@ -163,7 +163,9 @@ const donnees = { A, afficherTitres };
         }
         if (o.d === 6) {
           corps = '<p>Relisez vos notes de la semaine. Puis répondez, simplement.</p><div class="pc-cle">' + esc(a.nom) + ' en une image&nbsp;: <b>' + esc(a.img) + '</b></div>' +
-            (cur < 21 ? '<p class="pc-hint">Demain commence la semaine de ' + esc(A[S.sel[S.ordre[o.w + 1]]].nom) + '.</p>' : '<p><b>Vous avez fini votre parcours.</b> Gardez votre carnet&nbsp;: relisez-le dans un mois, vous verrez ce qui a bougé. Vous pouvez aussi refaire un tour dans un autre ordre.</p>');
+            (cur < 21 ? '<p class="pc-hint">Demain commence la semaine de ' + esc(A[S.sel[S.ordre[o.w + 1]]].nom) + '.</p>' : '<p><b>Vous avez fini votre parcours.</b> Gardez votre carnet&nbsp;: relisez-le dans un mois, vous verrez ce qui a bougé. Vous pouvez aussi refaire un tour dans un autre ordre.</p>') +
+            '<div class="pc-suite"><p><b>' + (cur < 21 ? 'Envie d\'en parler&nbsp;?' : 'Et maintenant&nbsp;?') + '</b> Je serai heureuse d\'échanger avec vous sur ce que cette semaine a fait bouger. Et pour prendre soin de votre mental au quotidien, venez découvrir le Kundalini Yoga&nbsp;: la première séance est offerte.</p>' +
+            '<div class="pc-boutons"><a class="btn clair" href="' + esc(D.whatsapp) + '" target="_blank" rel="noopener">Me contacter</a><a class="btn" href="' + esc(D.reserver) + '">Réserver ma séance offerte</a></div></div>';
           q = ['Qu\'est-ce que j\'ai découvert sur moi cette semaine&nbsp;?', 'Qu\'est-ce qui a changé, même un peu&nbsp;?', esc(a.bilan), 'La phrase que j\'emporte&nbsp;:']; qt = 'Bilan de la semaine';
         }
         var soin = a.care && (o.d === 1 || o.d === 3) ? '<p class="pc-soin">Ce travail peut toucher des choses sensibles. Avancez doucement, et arrêtez-vous si c\'est trop lourd. En parler à quelqu\'un de confiance ou à un professionnel peut aider.</p>' : '';
@@ -211,6 +213,8 @@ const donnees = { A, afficherTitres };
         }
       });
 
+      // Archétypes déjà connus (lien du questionnaire ou parcours gardé) : la carte du jour passe avant les réglages.
+      if (!S.exemple) $('pc-zone').classList.add('choisi');
       cur = jourAuj();
       tout();
     })();
@@ -222,6 +226,12 @@ const donnees = { A, afficherTitres };
   .pc .sattva{--g:var(--soleil);--g-texte:var(--marine)}
   .pc .rajas{--g:var(--bleu);--g-texte:#fff}
   .pc .tamas{--g:var(--marine);--g-texte:#fff}
+  #pc-zone.choisi .pc-reglages,#pc-zone.choisi .pc-conseil{order:2}
+  #pc-zone.choisi .pc-reglages{margin-top:12px}
+  #pc-zone.choisi .pc-reglages::before{content:"Mes réglages";grid-column:1/-1;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--bleu);margin-bottom:-8px}
+  .pc-suite{background:var(--bleu-doux);border-radius:14px;padding:16px;display:grid;gap:12px;margin-top:6px}
+  .pc-suite p{color:var(--texte)}
+  .pc-boutons{display:flex;flex-wrap:wrap;gap:10px}
   .pc-h{font-size:1.5rem;margin-bottom:12px}
   .pc-reglages{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;background:var(--papier);border-radius:18px;padding:18px}
   .pc-choix{display:grid;gap:10px}
