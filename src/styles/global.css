@@ -193,3 +193,6 @@ footer.band .in{color:rgba(255,255,255,.85)}
 footer.band a{color:#fff}
 footer.band a:hover{color:var(--soleil-clair)}
 footer.band a:focus-visible{outline-color:var(--soleil-clair)}
+/* L'encadré « Prochain cours » du pied de page garde son fond clair, sur toute la largeur */
+footer.band .pied-cours{background:var(--papier);box-shadow:0 0 0 100vmax var(--papier);clip-path:inset(0 -100vmax);border-bottom:0}
+footer.band .pied-cours a.btn{color:var(--marine)}
