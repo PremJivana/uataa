@@ -91,9 +91,15 @@ const donnees = {
     <header class="band">
       <div class="in">
         <a class="marque" href={lien()}>
-          <Image src={spirale} alt="" width={38} height={38} loading="eager" />UATAA
+          <Image src={spirale} alt="" width={38} height={38} loading="eager" /><span>UATAA</span>
         </a>
-        <nav aria-label="Menu principal">
+        <div class="tete-mobile">
+          <a class="btn tete-reserver" href={lien('planning-tarifs/#reservation')}>Réserver</a>
+          <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span class="menu-icone" aria-hidden="true"></span>Menu
+          </button>
+        </div>
+        <nav aria-label="Menu principal" id="menu-principal">
           {menu.map((m) => (
             <a href={lien(m.href)} aria-current={estActif(m.href) ? 'page' : undefined}>{m.label}</a>
           ))}
@@ -102,6 +108,13 @@ const donnees = {
     </header>
     <script is:inline>
       if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+    </script>
+    <script is:inline>
+      (function(){var b=document.querySelector('.menu-bouton'),h=document.querySelector('header.band');if(!b||!h)return;
+        function f(o){h.classList.toggle('menu-ouvert',o);b.setAttribute('aria-expanded',o);}
+        b.addEventListener('click',function(){f(b.getAttribute('aria-expanded')!=='true')});
+        document.getElementById('menu-principal').addEventListener('click',function(e){if(e.target.closest('a'))f(false)});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape')f(false)});})();
     </script>
     <script is:inline>
       (function(){var h=document.querySelector('header.band');if(!h)return;function f(){h.classList.toggle('defile',window.scrollY>8)}f();window.addEventListener('scroll',f,{passive:true})})();

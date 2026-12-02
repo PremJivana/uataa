@@ -86,13 +86,28 @@ section .in{padding-block:52px;display:grid;gap:28px}
 
 footer{background:var(--papier)}
 footer .in{padding-block:32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:.88rem;color:var(--texte-doux)}
-@media (max-width:560px){
-  header .in{padding-block:10px;gap:6px 16px}
-  .marque{font-size:1.35rem}.marque img{width:32px;height:32px}
-  nav{gap:2px 14px;font-size:.86rem;width:100%}
-  nav a{white-space:nowrap}
-  html{scroll-padding-top:110px}
+/* Téléphone : logo + « Réserver » + bouton « Menu » qui déplie les pages */
+.tete-mobile{display:none}
+@media (max-width:760px){
+  header .in{padding-block:10px;gap:0 10px;flex-wrap:wrap}
+  .marque{font-size:1.35rem;margin-right:auto}.marque img{width:32px;height:32px}
+  .tete-mobile{display:flex;align-items:center;gap:8px}
+  .tete-reserver{padding:9px 16px;font-size:.92rem}
+  .menu-bouton{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border:1.5px solid var(--marine);border-radius:999px;background:none;color:var(--marine);font:700 .92rem var(--corps);cursor:pointer}
+  .menu-bouton:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+  .menu-icone,.menu-icone::before,.menu-icone::after{display:block;width:16px;height:2px;background:currentColor;border-radius:1px;position:relative;transition:transform .2s,background .2s}
+  .menu-icone::before,.menu-icone::after{content:"";position:absolute;left:0}
+  .menu-icone::before{top:-5px}.menu-icone::after{top:5px}
+  .menu-ouvert .menu-icone{background:transparent}
+  .menu-ouvert .menu-icone::before{transform:translateY(5px) rotate(45deg)}
+  .menu-ouvert .menu-icone::after{transform:translateY(-5px) rotate(-45deg)}
+  nav{display:none;width:100%;flex-direction:column;gap:0;font-size:1.05rem;padding-top:8px}
+  .menu-ouvert nav{display:flex}
+  nav a{padding:12px 4px;border-top:1px solid var(--trait)}
+  html{scroll-padding-top:80px}
 }
+@media (max-width:380px){.marque span{display:none}}
+@media (prefers-reduced-motion:reduce){.menu-icone,.menu-icone::before,.menu-icone::after{transition:none}}
 
 /* pages intérieures */
 .entete .in{padding-block:36px 8px;display:grid;gap:10px}
