@@ -196,3 +196,6 @@ footer.band a:focus-visible{outline-color:var(--soleil-clair)}
 /* L'encadré « Prochain cours » du pied de page garde son fond clair, sur toute la largeur */
 footer.band .pied-cours{background:var(--papier);box-shadow:0 0 0 100vmax var(--papier);clip-path:inset(0 -100vmax);border-bottom:0}
 footer.band .pied-cours a.btn{color:var(--marine)}
+footer.band .pied-marque{display:inline-flex;align-items:center;gap:10px}
+footer.band .pied-marque img{width:36px;height:36px;border-radius:50%;background:#fff;flex:none}
+footer.band > .in{align-items:center}
