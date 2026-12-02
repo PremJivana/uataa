@@ -186,3 +186,10 @@ header.band nav a[aria-current="page"]{color:var(--soleil-clair)}
 header.band .menu-bouton{color:#fff;border-color:#fff}
 header.defile{box-shadow:0 6px 18px rgba(42,74,106,.25)}
 @media (max-width:760px){header.band nav a{border-top-color:rgba(255,255,255,.2)}}
+
+/* Pied de page dans le même bleu que le bandeau */
+footer.band{background:var(--marine)}
+footer.band .in{color:rgba(255,255,255,.85)}
+footer.band a{color:#fff}
+footer.band a:hover{color:var(--soleil-clair)}
+footer.band a:focus-visible{outline-color:var(--soleil-clair)}
