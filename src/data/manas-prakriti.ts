@@ -964,8 +964,8 @@ export const afficherTitres = true;
 
 export const gunas = {
   sattva: { nom: 'Sattva', image: 'le mental équilibré', role: 'Vos forces naturelles' },
-  rajas: { nom: 'Rajas', image: 'le mental en excès', role: 'Votre chemin de croissance' },
-  tamas: { nom: 'Tamas', image: 'le mental en retrait', role: 'Vos freins' },
+  rajas: { nom: 'Rajas', image: 'le mental en mouvement', role: 'Votre chemin de croissance' },
+  tamas: { nom: 'Tamas', image: 'le mental au repos', role: 'Vos freins' },
 } as const;
 
 export const mentionManas =
