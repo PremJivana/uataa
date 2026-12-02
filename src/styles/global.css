@@ -153,3 +153,10 @@ footer .pied-cours .in{padding-block:28px;display:flex;flex-wrap:wrap;align-item
 .pied-cours-infos{margin:0;font-size:.92rem;color:var(--texte-doux)}
 .pied-cours .btn{color:var(--marine)}
 .ky-image{width:420px;max-width:100%;height:auto;border-radius:14px;margin-bottom:6px}
+.ky-contenu{display:grid;gap:10px;justify-items:start}
+.ky-avec-image{justify-items:stretch}
+@media (min-width:800px){
+  .ky-avec-image{max-width:none;grid-template-columns:1fr minmax(0,380px);align-items:center;gap:24px 32px}
+  .ky-avec-image .ky-image{grid-column:2;grid-row:1;margin:0;justify-self:center}
+  .ky-avec-image .ky-contenu{grid-column:1;grid-row:1}
+}

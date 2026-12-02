@@ -12,15 +12,17 @@ const imageTheme = pc.image ? imagesThemes[`../assets/themes/${pc.image}`]?.defa
 const finCours = pc.date ? new Date(`${pc.date}T18:45:00-10:00`) : null;
 const afficherImage = Boolean(imageTheme && pc.theme && finCours && !isNaN(finCours.getTime()) && finCours > new Date());
 ---
-<aside class={`ky-encadre ky-${accent}`}>
+<aside class:list={['ky-encadre', `ky-${accent}`, { 'ky-avec-image': afficherImage }]}>
   {afficherImage && (
     <Image class="ky-image" data-fin={finCours!.toISOString()} src={imageTheme!} alt={`Prochain cours : ${pc.theme}${pc.accroche ? ' : ' + pc.accroche : ''}`} widths={[400, 800]} sizes="(min-width: 700px) 420px, 100vw" />
   )}
+  <div class="ky-contenu">
   <p class="ky-etiquette">{etiquette}</p>
   <h3 class="ky-titre">{titre}</h3>
   <p class="ky-texte">{texte}</p>
   <p class="ky-infos"><strong>{infosCours}</strong> · {infosLieu}</p>
   <a class="btn" href={lien('planning-tarifs/#reservation')}>{boutonReserver}</a>
+  </div>
   {afficherImage && (
     <script is:inline>
       document.querySelectorAll('.ky-image[data-fin]').forEach(function (i) { if (new Date(i.dataset.fin) < new Date()) i.remove(); });
