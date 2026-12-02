@@ -21,7 +21,7 @@ export type ArchetypeParcours = {
 export const mentionParcours =
   'Parcours inspiré de la formation Manas Prakriti, proposée par Morgane Vasoni, praticienne en ayurvéda, spécialisée en psychologie ayurvédique (bhûtavidyâ).';
 export const avertissementParcours =
-  "Ce parcours est un outil de connaissance de soi. Il ne remplace pas un accompagnement médical ou thérapeutique. Si un exercice réveille quelque chose de trop lourd, arrêtez-vous et parlez-en à un professionnel.";
+  "Ce parcours est un outil de connaissance de soi. Il ne remplace pas un accompagnement médical ou thérapeutique. Si un exercice réveille quelque chose de trop lourd, arrêtez-vous et parlez-en à un professionnel. En cas d'urgence, appelez le 15.";
 
 export const parcours: Record<string, ArchetypeParcours> = {
   brahma: {
@@ -233,6 +233,7 @@ export const parcours: Record<string, ArchetypeParcours> = {
         'Gardez doucement le souffle en comptant 4 : ce qui est entré se dépose et devient vôtre.',
         'Expirez en comptant 4 : « je partage ». La lumière part vers ceux que vous aimez. Recevoir et donner ont le même poids.',
       ],
+      p: 'Estomac vide de préférence. Ne forcez pas la rétention ; en cas de vertige, revenez à un souffle naturel.',
     },
     journal: [
       "Où suis-je dans le juste usage, et où dans l'excès ou la privation ?",

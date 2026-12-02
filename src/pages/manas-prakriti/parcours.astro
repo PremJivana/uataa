@@ -46,6 +46,9 @@ const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('pl
         Conseil&nbsp;: commencez par vos forces naturelles. On sort d'un frein en s'appuyant sur sa force, pas en luttant
         contre lui. Vous pouvez changer l'ordre avec les flèches.
       </p>
+      <p class="pc-hint">
+        Vous pouvez sauter un jour, faire une pause ou vous arrêter&nbsp;: il n'y a pas d'échec possible.
+      </p>
 
       <div class="pc-mala" id="pc-mala"></div>
       <p class="pc-compte" id="pc-compte"></p>
@@ -144,7 +147,6 @@ const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('pl
         if (o.d === 0) {
           var mot = a.mot.split(',');
           corps = '<p><b>' + esc(a.img) + '</b></p><ul>' + a.desc.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><div class="pc-cle">Mot clé&nbsp;: <b>' + esc(mot[0]) + '</b>,' + esc(mot.slice(1).join(',')) + '</div>' +
-            (o.g === 'rajas' && D.afficherTitres ? '<p class="pc-hint">Ces noms viennent de la tradition. Ils décrivent un mental qui s\'est emballé pour se protéger, pas une personne mauvaise.</p>' : '') +
             '<p>Aujourd\'hui, lisez ce portrait lentement, deux fois. Ne cherchez pas à être d\'accord avec tout.</p>';
           q = ['Quelle phrase me ressemble le plus&nbsp;?', 'Laquelle me résiste, ou me dérange&nbsp;?', 'Une situation récente où j\'ai reconnu cet archétype en moi&nbsp;:'];
         }
@@ -168,12 +170,13 @@ const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('pl
             '<div class="pc-boutons"><a class="btn clair" href="' + esc(D.whatsapp) + '" target="_blank" rel="noopener">Me contacter</a><a class="btn" href="' + esc(D.reserver) + '">Réserver ma séance offerte</a></div></div>';
           q = ['Qu\'est-ce que j\'ai découvert sur moi cette semaine&nbsp;?', 'Qu\'est-ce qui a changé, même un peu&nbsp;?', esc(a.bilan), 'La phrase que j\'emporte&nbsp;:']; qt = 'Bilan de la semaine';
         }
+        if (o.g === 'rajas' && D.afficherTitres) corps += '<p class="pc-hint pc-rassure">Ces noms viennent de la tradition. Ils décrivent un mental qui s\'est emballé pour se protéger, pas une personne mauvaise.</p>';
         var soin = a.care && (o.d === 1 || o.d === 3) ? '<p class="pc-soin">Ce travail peut toucher des choses sensibles. Avancez doucement, et arrêtez-vous si c\'est trop lourd. En parler à quelqu\'un de confiance ou à un professionnel peut aider. Vous pouvez aussi <a class="lien" href="' + esc(D.whatsapp) + '" target="_blank" rel="noopener">m\'écrire pour en discuter</a>.</p>' : '';
         var k = cleNote(cur), fait = !!S.fait[k];
         $('pc-jour').className = 'pc-jour ' + o.g;
         $('pc-jour').innerHTML = '<div class="pc-contenu">' + tete + corps + soin + '</div><div><div class="pc-questions"><h3>' + qt + '</h3><ul>' + q.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
           '<label for="pc-note" class="pc-hint">Mon carnet, jour ' + cur + '</label><textarea id="pc-note" placeholder="Écrivez ici ce qui vient…">' + esc(S.notes[k] || '') + '</textarea>' +
-          '<div class="pc-ligne"><button type="button" class="btn' + (fait ? ' clair' : '') + '" id="pc-fait">' + (fait ? 'Fait ✓ (annuler)' : 'Marquer ce jour comme fait') + '</button></div></div>';
+          '<p class="pc-statut" id="pc-rappel" role="status"></p><div class="pc-ligne"><button type="button" class="btn' + (fait ? ' clair' : '') + '" id="pc-fait">' + (fait ? 'Fait ✓ (annuler)' : 'Marquer ce jour comme fait') + '</button></div></div>';
         $('pc-prec').disabled = cur <= 1; $('pc-suiv').disabled = cur >= 21;
       }
 
@@ -189,7 +192,13 @@ const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('pl
           else { try { localStorage.removeItem(CLE); } catch (e) {} $('pc-statut').textContent = 'Plus rien n\'est gardé sur cet appareil.'; }
         }
       });
-      document.addEventListener('input', function (e) { if (e.target.id === 'pc-note') { S.notes[cleNote(cur)] = e.target.value; garder(); } });
+      var rappelNotes = false;
+      document.addEventListener('input', function (e) {
+        if (e.target.id === 'pc-note') {
+          S.notes[cleNote(cur)] = e.target.value; garder();
+          if (!S.garder && !rappelNotes) { rappelNotes = true; $('pc-rappel').textContent = 'Vos notes s\'effaceront à la fermeture de la page. Cochez « Garder mon parcours » pour les conserver sur cet appareil.'; }
+        }
+      });
       document.addEventListener('click', function (e) {
         var t = e.target.closest('button'); if (!t) return;
         if (t.dataset.n) { cur = +t.dataset.n; mala(); jour(); $('pc-jour').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -268,6 +277,8 @@ const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('pl
   .pc textarea{width:100%;min-height:190px;font:1rem/1.5 var(--corps);border:1.5px solid var(--trait);border-radius:12px;padding:12px;background:#fff;color:var(--texte);resize:vertical;margin-top:4px}
   .pc textarea:focus-visible,.pc select:focus-visible,.pc input:focus-visible,.pc button:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
   .pc-ligne{margin-top:12px}
+  #pc-rappel{color:var(--marine);font-weight:700;margin-top:6px}
+  #pc-rappel:empty{display:none}
   .pc .btn{cursor:pointer}
   .pc .btn:disabled{opacity:.35;cursor:default}
   .pc-soin{font-size:.88rem;color:var(--texte-doux);border-left:3px solid var(--bleu);padding-left:10px}
