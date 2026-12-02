@@ -1,0 +1,30 @@
+---
+// Thème du prochain cours, rappelé en bas de chaque page (sauf l'accueil, qui l'affiche déjà).
+// Se règle dans src/data/prochain-cours.ts, comme le bandeau de l'accueil.
+import { lien } from '../data/site';
+import { prochainCours as pc } from '../data/prochain-cours';
+
+const finCours = pc.date ? new Date(`${pc.date}T18:45:00-10:00`) : null;
+const afficher = Boolean(pc.theme && finCours && !isNaN(finCours.getTime()) && finCours > new Date());
+const jour = finCours
+  ? new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Pacific/Tahiti' }).format(finCours)
+  : '';
+---
+{afficher && (
+  <section class="band pied-cours" data-fin={finCours!.toISOString()}>
+    <div class="in">
+      <div class="pied-cours-texte">
+        <p class="sur">Prochain cours · {jour.charAt(0).toUpperCase() + jour.slice(1)}{pc.surtitre && ` · ${pc.surtitre}`}</p>
+        <h2>{pc.theme}</h2>
+        {pc.accroche && <p class="pied-cours-accroche">{pc.accroche}</p>}
+        <p class="pied-cours-infos">17h30–18h45 · Centre AMA, Papeete</p>
+      </div>
+      <a class="btn" href={lien('planning-tarifs/') + '#reservation'}>Réserver ma place</a>
+    </div>
+    <script is:inline>
+      document.querySelectorAll('.pied-cours[data-fin]').forEach(function (t) {
+        if (new Date(t.dataset.fin) < new Date()) t.remove();
+      });
+    </script>
+  </section>
+)}

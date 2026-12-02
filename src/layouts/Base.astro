@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { Image } from 'astro:assets';
 import spirale from '../assets/spirale.png';
 import { site, menu, lien } from '../data/site';
+import ProchainCoursPied from '../components/ProchainCoursPied.astro';
 
 interface Props {
   titre: string;
@@ -107,6 +108,7 @@ const donnees = {
       <slot />
     </main>
 
+    {actuel !== lien('').replace(/\/$/, '') && <ProchainCoursPied />}
     <footer class="band">
       <div class="in">
         <span>{site.nom}, {site.baseline} · {site.lieu.nom}, {site.lieu.ville}</span>

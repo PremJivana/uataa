@@ -142,3 +142,11 @@ footer a{color:inherit}
 .ky-carte h4{font-family:var(--titre);font-weight:500;font-size:1.25rem;line-height:1.2;margin:0}
 .ky-carte p{margin:0;color:var(--texte-doux);font-size:.95rem}
 .ky-carte .ky-etiquette{color:var(--bleu);font-size:.7rem}
+
+/* Prochain cours, en bas de chaque page */
+.pied-cours{background:var(--bleu-doux);border-top:1px solid var(--trait)}
+.pied-cours .in{padding-block:28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
+.pied-cours-texte{flex:1 1 240px;display:grid;gap:4px}
+.pied-cours h2{font-size:1.6rem}
+.pied-cours-accroche{margin:0;font-style:italic;color:var(--texte-doux)}
+.pied-cours-infos{margin:0;font-size:.92rem;color:var(--texte-doux)}
