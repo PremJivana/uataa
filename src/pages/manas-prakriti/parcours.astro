@@ -213,8 +213,6 @@ const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('pl
         }
       });
 
-      // Archétypes déjà connus (lien du questionnaire ou parcours gardé) : la carte du jour passe avant les réglages.
-      if (!S.exemple) $('pc-zone').classList.add('choisi');
       cur = jourAuj();
       tout();
     })();
@@ -226,9 +224,6 @@ const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('pl
   .pc .sattva{--g:var(--soleil);--g-texte:var(--marine)}
   .pc .rajas{--g:var(--bleu);--g-texte:#fff}
   .pc .tamas{--g:var(--marine);--g-texte:#fff}
-  #pc-zone.choisi .pc-reglages,#pc-zone.choisi .pc-conseil{order:2}
-  #pc-zone.choisi .pc-reglages{margin-top:12px}
-  #pc-zone.choisi .pc-reglages::before{content:"Mes réglages";grid-column:1/-1;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--bleu);margin-bottom:-8px}
   .pc-suite{background:var(--bleu-doux);border-radius:14px;padding:16px;display:grid;gap:12px;margin-top:6px}
   .pc-suite p{color:var(--texte)}
   .pc-boutons{display:flex;flex-wrap:wrap;gap:10px}
