@@ -18,6 +18,9 @@ interface Props {
 const { titre, description, type = 'website', donneesPage, noindex = false } = Astro.props;
 
 const actuel = Astro.url.pathname.replace(/\/$/, '');
+// Prochain cours en pied de page : pas sur l'accueil, Planning et tarifs ni les pages Manas Prakriti.
+const sansPiedCours = ['', 'planning-tarifs', 'manas-prakriti'].map((c) => lien(c).replace(/\/$/, ''));
+const afficherPiedCours = !sansPiedCours.some((c, i) => (i === 2 ? actuel.startsWith(c) : actuel === c));
 const estActif = (href: string) => actuel === lien(href).replace(/\/$/, '');
 
 // Le site reste caché des moteurs de recherche tant que l'adresse définitive n'est pas en place.
@@ -109,7 +112,7 @@ const donnees = {
     </main>
 
     <footer class="band">
-      {actuel !== lien('').replace(/\/$/, '') && <ProchainCoursPied />}
+      {afficherPiedCours && <ProchainCoursPied />}
       <div class="in">
         <span>{site.nom}, {site.baseline} · {site.lieu.nom}, {site.lieu.ville}</span>
         <span>

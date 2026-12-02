@@ -19,9 +19,9 @@ const jour = finCours
       {imageTheme && <Image class="pied-cours-image" src={imageTheme} alt={`${pc.theme}${pc.accroche ? ' : ' + pc.accroche : ''}`} widths={[400, 800]} sizes="(min-width: 700px) 280px, 100vw" />}
       <div class="pied-cours-texte">
         <p class="sur">Prochain cours · {jour.charAt(0).toUpperCase() + jour.slice(1)}{pc.surtitre && ` · ${pc.surtitre}`}</p>
-        <h2>{pc.theme}</h2>
-        {pc.accroche && <p class="pied-cours-accroche">{pc.accroche}</p>}
-        <p class="pied-cours-infos">17h30–18h45 · Centre AMA, Papeete</p>
+        <h2 class:list={[{ 'cache-visuel': imageTheme }]}>{pc.theme}</h2>
+        {!imageTheme && pc.accroche && <p class="pied-cours-accroche">{pc.accroche}</p>}
+        {!imageTheme && <p class="pied-cours-infos">17h30–18h45 · Centre AMA, Papeete</p>}
       </div>
       <a class="btn" href={lien('planning-tarifs/') + '#reservation'}>Réserver ma place</a>
     </div>
