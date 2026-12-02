@@ -175,3 +175,14 @@ footer .pied-cours .in{padding-block:28px;display:flex;flex-wrap:wrap;align-item
   .ky-avec-image .ky-image{grid-column:1;grid-row:1;margin:0;justify-self:center}
   .ky-avec-image .ky-contenu{grid-column:2;grid-row:1}
 }
+
+/* Bandeau du menu sur fond bleu (texte clair) */
+header.band{background:var(--fond-menu,var(--marine));color:#fff}
+header.band .marque{color:#fff}
+header.band .marque img{background:#fff}
+header.band nav a{color:#fff}
+header.band nav a:hover{color:var(--soleil-clair)}
+header.band nav a[aria-current="page"]{color:var(--soleil-clair)}
+header.band .menu-bouton{color:#fff;border-color:#fff}
+header.defile{box-shadow:0 6px 18px rgba(42,74,106,.25)}
+@media (max-width:760px){header.band nav a{border-top-color:rgba(255,255,255,.2)}}
