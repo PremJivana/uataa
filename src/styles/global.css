@@ -128,3 +128,17 @@ footer a{color:inherit}
 .cal-secours{font-size:.9rem;color:var(--texte-doux)}
 .tarifs b{text-align:right;white-space:nowrap}
 .par-cours{display:block;font-weight:400;font-size:.8rem;color:var(--texte-doux);white-space:normal}
+
+/* Encadrés Kundalini Yoga (pages Manas Prakriti) */
+.ky-encadre{background:var(--papier);border-radius:18px;padding:24px;border-top:6px solid var(--ky-accent,var(--soleil));display:grid;gap:10px;justify-items:start;max-width:680px}
+.ky-soleil{--ky-accent:var(--soleil)}.ky-bleu{--ky-accent:var(--bleu)}.ky-marine{--ky-accent:var(--marine)}
+.ky-etiquette{margin:0;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--bleu)}
+.ky-titre{font-size:1.7rem}
+.ky-texte{margin:0;color:var(--texte-doux)}
+.ky-infos{margin:0;padding-top:12px;border-top:1px solid var(--trait);font-size:.95rem;justify-self:stretch}
+.ky-encadre .btn{text-align:center}
+/* Version courte, en bas d'une carte de résultat */
+.ky-carte{margin-top:6px;padding-top:12px;border-top:3px solid var(--ky-accent,var(--soleil));display:grid;gap:6px}
+.ky-carte h4{font-family:var(--titre);font-weight:500;font-size:1.25rem;line-height:1.2;margin:0}
+.ky-carte p{margin:0;color:var(--texte-doux);font-size:.95rem}
+.ky-carte .ky-etiquette{color:var(--bleu);font-size:.7rem}

@@ -1,4 +1,6 @@
 ---
+import EncadreKY from '../../components/EncadreKY.astro';
+import { encadreParcours } from '../../data/encadres-ky';
 import Base from '../../layouts/Base.astro';
 import { lien, site } from '../../data/site';
 import { manas, afficherTitres } from '../../data/manas-prakriti';
@@ -60,6 +62,7 @@ const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('pl
         <button class="btn clair" type="button" id="pc-suiv">Jour suivant</button>
       </div>
       <p class="pc-statut" id="pc-statut" role="status"></p>
+      <EncadreKY {...encadreParcours} accent="bleu" />
     </div>
   </section>
 

@@ -1,0 +1,13 @@
+---
+import { lien } from '../data/site';
+import { infosCours, infosLieu, boutonReserver } from '../data/encadres-ky';
+interface Props { etiquette: string; titre: string; texte: string; accent?: 'soleil' | 'bleu' | 'marine'; }
+const { etiquette, titre, texte, accent = 'soleil' } = Astro.props;
+---
+<aside class={`ky-encadre ky-${accent}`}>
+  <p class="ky-etiquette">{etiquette}</p>
+  <h3 class="ky-titre">{titre}</h3>
+  <p class="ky-texte">{texte}</p>
+  <p class="ky-infos"><strong>{infosCours}</strong> · {infosLieu}</p>
+  <a class="btn" href={lien('planning-tarifs/#reservation')}>{boutonReserver}</a>
+</aside>

@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { lien } from '../../data/site';
+import EncadreKY from '../../components/EncadreKY.astro';
+import { encadreManas } from '../../data/encadres-ky';
 import { manas, gunas, afficherTitres, mentionManas, avertissementManas } from '../../data/manas-prakriti';
 
 const groupes = (['sattva', 'rajas', 'tamas'] as const).map((g) => ({
@@ -91,6 +93,7 @@ const groupes = (['sattva', 'rajas', 'tamas'] as const).map((g) => ({
         <p>Vos réponses ne quittent jamais votre appareil&nbsp;: rien n'est envoyé ni enregistré, et tout s'efface quand vous fermez la page.</p>
         <div><a class="btn" href={lien('manas-prakriti/questionnaire/')}>Faire le questionnaire</a></div>
       </div>
+      <div class="encadre-pleine"><EncadreKY {...encadreManas} accent="soleil" /></div>
       <div class="prose">
         <p>Une question sur le questionnaire ou sur vos résultats&nbsp;? Écrivez-moi.</p>
         <div><a class="btn clair" href={lien('contact/')}>Me contacter</a></div>
@@ -134,6 +137,7 @@ const groupes = (['sattva', 'rajas', 'tamas'] as const).map((g) => ({
   .groupe li{color:var(--texte-doux)}
   .groupe li b{color:var(--texte)}
   .rassure{font-size:.9rem;font-style:italic;color:var(--texte-doux)}
+  .encadre-pleine{grid-column:1/-1}
   .questionnaire-bloc .in{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center}
   .bloc-parcours{background:var(--papier);border-radius:18px;padding:24px;display:grid;gap:12px;border-left:4px solid var(--soleil)}
   .bloc-parcours p:not(.sur){color:var(--texte-doux);max-width:40em}
