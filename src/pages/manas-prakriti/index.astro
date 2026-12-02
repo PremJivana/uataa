@@ -93,21 +93,16 @@ const groupes = (['sattva', 'rajas', 'tamas'] as const).map((g) => ({
         <p>Vos réponses ne quittent jamais votre appareil&nbsp;: rien n'est envoyé ni enregistré, et tout s'efface quand vous fermez la page.</p>
         <div><a class="btn" href={lien('manas-prakriti/questionnaire/')}>Faire le questionnaire</a></div>
       </div>
-      <div class="encadre-pleine"><EncadreKY {...encadreManas} accent="soleil" /></div>
-      <div class="prose">
-        <p>Une question sur le questionnaire ou sur vos résultats&nbsp;? Écrivez-moi.</p>
-        <div><a class="btn clair" href={lien('contact/')}>Me contacter</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="in">
       <div class="bloc-parcours">
         <p class="sur">Aller plus loin</p>
         <h2>Mon parcours en trois semaines</h2>
         <p>Après le questionnaire, prolongez la découverte&nbsp;: une semaine pour chacun de vos trois archétypes, une petite pratique par jour (observer, respirer, écrire, agir). Vos notes restent sur votre appareil.</p>
         <div><a class="btn clair" href={lien('manas-prakriti/parcours/')}>Découvrir le parcours</a></div>
+      </div>
+      <div class="encadre-pleine"><EncadreKY {...encadreManas} accent="soleil" /></div>
+      <div class="prose">
+        <p>Une question sur le questionnaire ou sur vos résultats&nbsp;? Écrivez-moi.</p>
+        <div><a class="btn clair" href={lien('contact/')}>Me contacter</a></div>
       </div>
     </div>
   </section>
@@ -138,8 +133,10 @@ const groupes = (['sattva', 'rajas', 'tamas'] as const).map((g) => ({
   .groupe li b{color:var(--texte)}
   .rassure{font-size:.9rem;font-style:italic;color:var(--texte-doux)}
   .encadre-pleine{grid-column:1/-1}
-  .questionnaire-bloc .in{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center}
-  .bloc-parcours{background:var(--papier);border-radius:18px;padding:24px;display:grid;gap:12px;border-left:4px solid var(--soleil)}
+  .questionnaire-bloc .in{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:stretch}
+  .encadre-pleine :global(.ky-encadre){max-width:none}
+  .questionnaire-bloc .prose{grid-column:1/-1}
+  .bloc-parcours{background:var(--papier);border-radius:18px;padding:24px;display:grid;gap:12px;align-content:start;border-left:4px solid var(--soleil)}
   .bloc-parcours p:not(.sur){color:var(--texte-doux);max-width:40em}
   .pied-manas .in{padding-block:8px 48px;gap:6px}
   .pied-manas p{font-size:.88rem;color:var(--texte-doux)}
