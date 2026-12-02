@@ -1,9 +1,12 @@
 ---
 // Thème du prochain cours, rappelé en bas de chaque page (sauf l'accueil, qui l'affiche déjà).
 // Se règle dans src/data/prochain-cours.ts, comme le bandeau de l'accueil.
+import { Image } from 'astro:assets';
 import { lien } from '../data/site';
 import { prochainCours as pc } from '../data/prochain-cours';
 
+const imagesThemes = import.meta.glob<{ default: ImageMetadata }>('../assets/themes/*.{png,jpg,jpeg,webp}', { eager: true });
+const imageTheme = pc.image ? imagesThemes[`../assets/themes/${pc.image}`]?.default : undefined;
 const finCours = pc.date ? new Date(`${pc.date}T18:45:00-10:00`) : null;
 const afficher = Boolean(pc.theme && finCours && !isNaN(finCours.getTime()) && finCours > new Date());
 const jour = finCours
@@ -11,8 +14,9 @@ const jour = finCours
   : '';
 ---
 {afficher && (
-  <section class="band pied-cours" data-fin={finCours!.toISOString()}>
+  <div class="pied-cours" data-fin={finCours!.toISOString()}>
     <div class="in">
+      {imageTheme && <Image class="pied-cours-image" src={imageTheme} alt={`${pc.theme}${pc.accroche ? ' : ' + pc.accroche : ''}`} widths={[400, 800]} sizes="(min-width: 700px) 280px, 100vw" />}
       <div class="pied-cours-texte">
         <p class="sur">Prochain cours · {jour.charAt(0).toUpperCase() + jour.slice(1)}{pc.surtitre && ` · ${pc.surtitre}`}</p>
         <h2>{pc.theme}</h2>
@@ -26,5 +30,5 @@ const jour = finCours
         if (new Date(t.dataset.fin) < new Date()) t.remove();
       });
     </script>
-  </section>
+  </div>
 )}

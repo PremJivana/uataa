@@ -108,8 +108,8 @@ const donnees = {
       <slot />
     </main>
 
-    {actuel !== lien('').replace(/\/$/, '') && <ProchainCoursPied />}
     <footer class="band">
+      {actuel !== lien('').replace(/\/$/, '') && <ProchainCoursPied />}
       <div class="in">
         <span>{site.nom}, {site.baseline} · {site.lieu.nom}, {site.lieu.ville}</span>
         <span>

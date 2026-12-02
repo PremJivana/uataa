@@ -143,10 +143,12 @@ footer a{color:inherit}
 .ky-carte p{margin:0;color:var(--texte-doux);font-size:.95rem}
 .ky-carte .ky-etiquette{color:var(--bleu);font-size:.7rem}
 
-/* Prochain cours, en bas de chaque page */
-.pied-cours{background:var(--bleu-doux);border-top:1px solid var(--trait)}
-.pied-cours .in{padding-block:28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
+/* Prochain cours, dans le pied de page */
+.pied-cours{border-bottom:1px solid var(--trait)}
+footer .pied-cours .in{padding-block:28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;justify-content:flex-start;font-size:1rem;color:var(--texte)}
+.pied-cours-image{width:280px;max-width:100%;height:auto;border-radius:14px;flex:none}
 .pied-cours-texte{flex:1 1 240px;display:grid;gap:4px}
 .pied-cours h2{font-size:1.6rem}
 .pied-cours-accroche{margin:0;font-style:italic;color:var(--texte-doux)}
 .pied-cours-infos{margin:0;font-size:.92rem;color:var(--texte-doux)}
+.pied-cours .btn{color:var(--marine)}
