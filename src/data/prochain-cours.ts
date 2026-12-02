@@ -6,11 +6,11 @@
 // et écris son nom ci-dessous. Sans image, mets image: ''.
 
 export const prochainCours = {
-  date: '2026-11-30',
-  image: 'bouclier-energie.png',
-  surtitre: 'Kriya de protection',
-  theme: "Bouclier d'énergie",
-  accroche: 'Rayonner, protégé·e et ancré·e',
+  date: '2026-12-07',
+  image: 'creativite-vitalite.png',
+  surtitre: 'Kriya',
+  theme: 'Créativité & vitalité',
+  accroche: 'Laisser jaillir son élan, raviver son énergie',
   texte:
-    "Lundi, on pratique un kriya de protection pour renforcer notre champ d'énergie, l'aura. Un bouclier pour rayonner, se sentir protégé·e et ancré·e, et garder son équilibre face aux sollicitations du quotidien.",
+    "Lundi, on pratique un kriya pour réveiller la créativité et la vitalité. Une pratique pour remettre l'énergie en mouvement, laisser jaillir son élan et retrouver l'envie de créer, au quotidien comme dans ses projets.",
 };
