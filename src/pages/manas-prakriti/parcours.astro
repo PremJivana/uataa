@@ -168,7 +168,7 @@ const donnees = { A, afficherTitres, whatsapp: site.whatsapp, reserver: lien('pl
             '<div class="pc-boutons"><a class="btn clair" href="' + esc(D.whatsapp) + '" target="_blank" rel="noopener">Me contacter</a><a class="btn" href="' + esc(D.reserver) + '">Réserver ma séance offerte</a></div></div>';
           q = ['Qu\'est-ce que j\'ai découvert sur moi cette semaine&nbsp;?', 'Qu\'est-ce qui a changé, même un peu&nbsp;?', esc(a.bilan), 'La phrase que j\'emporte&nbsp;:']; qt = 'Bilan de la semaine';
         }
-        var soin = a.care && (o.d === 1 || o.d === 3) ? '<p class="pc-soin">Ce travail peut toucher des choses sensibles. Avancez doucement, et arrêtez-vous si c\'est trop lourd. En parler à quelqu\'un de confiance ou à un professionnel peut aider.</p>' : '';
+        var soin = a.care && (o.d === 1 || o.d === 3) ? '<p class="pc-soin">Ce travail peut toucher des choses sensibles. Avancez doucement, et arrêtez-vous si c\'est trop lourd. En parler à quelqu\'un de confiance ou à un professionnel peut aider. Vous pouvez aussi <a class="lien" href="' + esc(D.whatsapp) + '" target="_blank" rel="noopener">m\'écrire pour en discuter</a>.</p>' : '';
         var k = cleNote(cur), fait = !!S.fait[k];
         $('pc-jour').className = 'pc-jour ' + o.g;
         $('pc-jour').innerHTML = '<div class="pc-contenu">' + tete + corps + soin + '</div><div><div class="pc-questions"><h3>' + qt + '</h3><ul>' + q.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
