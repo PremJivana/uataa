@@ -3,14 +3,14 @@
   color-scheme:light;
   --fond:#f4f2ee; --papier:#fbfaf7; --marine:#2a4a6a; --bleu:#3e92cc; --bleu-doux:#dcebf5;
   --soleil:#ffb90b; --soleil-clair:#ffdd12; --texte:#2a4a6a; --texte-doux:#5d7388; --trait:#d9dfe3;
-  --titre:"Cormorant Garamond",Georgia,serif; --corps:"Mulish",system-ui,sans-serif;
+  --titre:"Gotu",Georgia,serif; --corps:"Mukta",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 body{background:var(--fond);color:var(--texte);font-family:var(--corps);font-size:16px;line-height:1.6}
 .band{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .in{max-width:960px;margin:0 auto}
 a{color:inherit}
-h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.2rem,7vw,3.4rem)}
 h2{font-size:clamp(1.8rem,5vw,2.4rem)}
 h3{font-size:1.5rem}
@@ -69,7 +69,7 @@ section .in{padding-block:52px;display:grid;gap:28px}
 .cache-visuel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .theme h3{font-size:2rem;color:var(--fond)}
 .prochain .theme-date{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--soleil-clair)}
-.prochain .theme-accroche{font-family:var(--titre);font-style:italic;font-size:1.3rem;line-height:1.3;color:var(--fond)}
+.prochain .theme-accroche{font-family:var(--titre);font-size:1.3rem;line-height:1.3;color:var(--fond)}
 .prochain .droite{display:grid;gap:14px;justify-items:start}
 
 .apropos .in{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center}
@@ -154,7 +154,7 @@ footer a{color:inherit}
 .ky-encadre .btn{text-align:center}
 /* Version courte, en bas d'une carte de résultat */
 .ky-carte{margin-top:6px;padding-top:12px;border-top:3px solid var(--ky-accent,var(--soleil));display:grid;gap:6px}
-.ky-carte h4{font-family:var(--titre);font-weight:500;font-size:1.25rem;line-height:1.2;margin:0}
+.ky-carte h4{font-family:var(--titre);font-weight:400;font-size:1.25rem;line-height:1.2;margin:0}
 .ky-carte p{margin:0;color:var(--texte-doux);font-size:.95rem}
 .ky-carte .ky-etiquette{color:var(--bleu);font-size:.7rem}
 
