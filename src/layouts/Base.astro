@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import spirale from '../assets/spirale.png';
 import { site, menu, lien } from '../data/site';
 import ProchainCoursPied from '../components/ProchainCoursPied.astro';
+import Annonce from '../components/Annonce.astro';
 
 interface Props {
   titre: string;
@@ -121,6 +122,7 @@ const donnees = {
     </script>
 
     <main id="contenu">
+      <Annonce />
       <slot />
     </main>
 

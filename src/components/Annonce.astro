@@ -1,0 +1,23 @@
+---
+// Bandeau d'annonce en haut de chaque page. Se règle dans src/data/annonce.ts.
+import { annonce } from '../data/annonce';
+
+const fin = annonce.fin ? new Date(`${annonce.fin}T18:45:00-10:00`) : null;
+const afficher = Boolean(annonce.titre && fin && !isNaN(fin.getTime()) && fin > new Date());
+---
+{afficher && (
+  <div class="annonce" role="status" data-fin={fin!.toISOString()}>
+    <p><b>{annonce.titre}</b> {annonce.texte}</p>
+    <script is:inline>
+      document.querySelectorAll('.annonce[data-fin]').forEach(function (a) {
+        if (new Date(a.dataset.fin) < new Date()) a.remove();
+      });
+    </script>
+  </div>
+)}
+
+<style>
+  .annonce{background:var(--soleil-clair);color:var(--marine);text-align:center;padding:12px 20px}
+  .annonce p{margin:0 auto;max-width:60rem;font-size:1rem;line-height:1.45}
+  .annonce b{font-family:var(--titre);font-weight:400;font-size:1.08rem;margin-right:.35em}
+</style>
